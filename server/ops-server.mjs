@@ -201,6 +201,24 @@ async function handleApi(request, response, url) {
     return;
   }
 
+  // The browser also posts its current state here so the same export path can
+  // work on Vercel without a local data file.
+  if (url.pathname === "/api/ops/export" && request.method === "POST") {
+    const payload = await readJsonBody(request);
+    const state = normaliseState(payload?.state || {});
+    const buffer = await buildOpsWorkbook(state);
+    const body = Buffer.from(buffer);
+    const stamp = new Date().toISOString().slice(0, 10);
+    response.writeHead(200, {
+      "Content-Type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "Content-Length": body.length,
+      "Content-Disposition": `attachment; filename="Tswaanda-Naturday-Operations-${stamp}.xlsx"`,
+      "Cache-Control": "no-store",
+    });
+    response.end(body);
+    return;
+  }
+
   sendJson(response, 404, { error: "Unknown API endpoint." });
 }
 

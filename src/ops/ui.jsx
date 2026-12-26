@@ -232,7 +232,7 @@ export function Notice({ tone = "info", icon = "warning", children, className = 
 }
 
 /** A short-lived save confirmation that stays visible wherever the page is scrolled. */
-export function Toast({ message, onDismiss, duration = 5000 }) {
+export function Toast({ message, onDismiss, duration = 5000, tone = "success" }) {
   const dismissRef = useRef(onDismiss);
   dismissRef.current = onDismiss;
 
@@ -245,9 +245,13 @@ export function Toast({ message, onDismiss, duration = 5000 }) {
   if (!message) return null;
 
   return (
-    <div className="ops-toast" role="status" aria-live="polite">
+    <div
+      className={cx("ops-toast", tone === "error" && "ops-toast--error")}
+      role={tone === "error" ? "alert" : "status"}
+      aria-live="polite"
+    >
       <span className="ops-toast__icon">
-        <Icon name="check" size={18} />
+        <Icon name={tone === "error" ? "warning" : "check"} size={18} />
       </span>
       <span className="ops-toast__message">{message}</span>
       <button

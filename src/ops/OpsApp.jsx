@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Link, NavLink, Navigate, Route, Routes } from "react-router-dom";
 import logoLight from "../assets/tswaanda-logo-light.png";
+import OpsAuthScreen from "./OpsAuthScreen.jsx";
 import AnalysisPage from "./pages/AnalysisPage.jsx";
 import DeliveriesPage from "./pages/DeliveriesPage.jsx";
 import OverviewPage from "./pages/OverviewPage.jsx";
@@ -9,7 +10,7 @@ import QuickEntryPage from "./pages/QuickEntryPage.jsx";
 import SalesPage from "./pages/SalesPage.jsx";
 import SettingsPage from "./pages/SettingsPage.jsx";
 import { OpsProvider, useOps } from "./store.jsx";
-import { Button, Icon, Notice, cx } from "./ui.jsx";
+import { Button, Icon, Notice, Toast, cx } from "./ui.jsx";
 import "./ops.css";
 
 const NAV = [
@@ -56,10 +57,51 @@ function useDocumentMeta() {
 }
 
 function OpsShell() {
-  const { state, mode, saving, savedAt, error, conflict, reloadFromServer } = useOps();
+  const {
+    state,
+    mode,
+    saving,
+    savedAt,
+    error,
+    conflict,
+    reloadFromServer,
+    user,
+    signOut,
+    exporting,
+    exportError,
+    exportExcel,
+    dismissExportError,
+  } = useOps();
   useDocumentMeta();
 
   if (!state) {
+    if (mode === "auth") return <OpsAuthScreen />;
+
+    if (mode === "cloud-error") {
+      return (
+        <div className="ops-auth ops-auth--solo">
+          <section className="ops-auth__main">
+            <div className="ops-auth__card">
+              <p className="ops-eyebrow">Naturday operations</p>
+              <h1 className="ops-auth__heading">Can&apos;t open the shared tracker</h1>
+              <p className="ops-auth__sub">{error || "Supabase could not be reached."}</p>
+              <p className="ops-auth__fine">
+                If this is a new project, run the SQL in <strong>supabase/schema.sql</strong> in the
+                Supabase SQL editor. Then check your user exists in Supabase → Authentication →
+                Users.
+              </p>
+              <div className="ops-auth__actions">
+                <Button onClick={reloadFromServer}>Try again</Button>
+                <Button variant="quiet" onClick={signOut}>
+                  Sign out
+                </Button>
+              </div>
+            </div>
+          </section>
+        </div>
+      );
+    }
+
     return (
       <div className="ops-loading">
         <span className="ops-loading__spinner" aria-hidden="true" />
@@ -75,6 +117,18 @@ function OpsShell() {
       : mode === "local"
         ? "Browser storage"
         : "Ready";
+  const syncLabel =
+    mode === "supabase"
+      ? "Supabase cloud sync"
+      : mode === "server"
+        ? "Local server sync"
+        : "This browser only";
+  const syncTitle =
+    mode === "supabase"
+      ? `Shared Supabase data${user?.email ? ` · ${user.email}` : ""}`
+      : mode === "server"
+        ? "Saved to your local tracker file"
+        : "Saved in this browser only";
 
   return (
     <div className="ops-app">
@@ -103,13 +157,11 @@ function OpsShell() {
         </nav>
 
         <div className="ops-sidebar__foot">
-          <div className="ops-sync" title={mode === "server" ? "Saved to your local tracker file" : "Saved in this browser only"}>
+          <div className="ops-sync" title={syncTitle}>
             <span className={cx("ops-sync__dot", saving && "is-saving", error && "is-error")} />
             <span className="ops-sync__copy">
               <span className="ops-sync__label">{savedLabel || "Ready"}</span>
-              <span className="ops-sync__mode">
-                {mode === "server" ? "Local server sync" : "This browser only"}
-              </span>
+              <span className="ops-sync__mode">{syncLabel}</span>
             </span>
           </div>
           <p className="ops-sidebar__note">
@@ -126,15 +178,17 @@ function OpsShell() {
             <span>Naturday distribution</span>
           </div>
           <div className="ops-topbar__actions">
-            {mode === "server" ? (
-              <a
+            {mode === "server" || mode === "supabase" ? (
+              <button
+                type="button"
                 className="ops-btn ops-btn--outline ops-btn--sm ops-topbar__export"
-                href="/api/ops/export.xlsx"
+                onClick={exportExcel}
+                disabled={exporting}
                 aria-label="Download Excel export"
               >
                 <Icon name="download" size={17} />
-                <span>Excel export</span>
-              </a>
+                <span>{exporting ? "Building…" : "Excel export"}</span>
+              </button>
             ) : null}
             <Link className="ops-btn ops-btn--primary ops-btn--sm" to="/ops/entry">
               <Icon name="plus" size={17} />
@@ -144,6 +198,7 @@ function OpsShell() {
         </header>
 
         <main className="ops-content" id="ops-main">
+          <Toast message={exportError} onDismiss={dismissExportError} tone="error" />
           {conflict ? (
             <Notice tone="error" className="ops-content__notice">
               <strong>This tracker was changed elsewhere.</strong> Reload the latest data before

@@ -2,7 +2,7 @@
 
 A two-page React website for Tswaanda, a **fresh farm produce, product distribution and logistics** business — plus a private, local operations tracker for Naturday at `/ops`.
 
-Built with **React 19**, **Vite 8** and **React Router 7**. There is no CSS framework. The public site is static; a small optional Node server powers the internal operations tracker and its Excel export. The styling is the original hand-written `styles.css` plus `src/ops/ops.css` for the tracker.
+Built with **React 19**, **Vite 8** and **React Router 7**. There is no CSS framework. The public site is static. The internal operations tracker can sync through **Supabase** for use across devices, or run in a local Node-server / browser fallback mode on a single computer. The styling is the original hand-written `styles.css` plus `src/ops/ops.css` for the tracker.
 
 ## Run it locally
 
@@ -48,7 +48,22 @@ An internal system for recording what merchandisers sell, what was delivered and
 
 It is deliberately **not linked from the public navigation** and is marked noindex. It lives at `/ops` in the same React app but lazy-loads in a separate chunk so the public website stays light.
 
-### Start it
+### Share it across devices — Supabase + Vercel
+
+The hosted setup uses **Supabase** for the shared records and sign-in, and **Vercel** for the site and the Excel-export function. Put these two values in Vercel → Project → Settings → Environment Variables (and in `.env.local` for local cloud development):
+
+```bash
+VITE_SUPABASE_URL=https://YOUR-PROJECT.supabase.co
+VITE_SUPABASE_ANON_KEY=YOUR-ANON-OR-PUBLISHABLE-KEY
+```
+
+Then run [`supabase/schema.sql`](supabase/schema.sql) in the Supabase SQL editor, turn off public sign-ups, and create the team's email/password users in Supabase → Authentication → Users. When both environment values are present the app automatically uses Supabase, shows a sign-in screen, and syncs all devices to the one `ops_state` row. The included Vercel function at `/api/ops/export` generates the Excel workbook in cloud mode too.
+
+This needs no database server and no Vercel serverless state API — only Supabase Auth/Postgres and a Vercel deploy. Never put the Supabase `service_role` / secret key in a `VITE_` variable; the publishable/anon key is the one meant for the browser. `vercel.json` includes the SPA rewrites for `/ops` and `/products`.
+
+The complete step-by-step is in [`docs/supabase-vercel-setup.md`](docs/supabase-vercel-setup.md).
+
+### Local mode — single computer
 
 ```bash
 npm install
@@ -67,7 +82,7 @@ OPS_HOST=0.0.0.0 npm run ops
 
 The server prints the LAN links. It has **no login**, so only do this on a trusted network and switch it off when finished.
 
-For front-end development, run `npm run ops:server` in one terminal and `npm run dev` in another, then open the Vite URL followed by `/ops`. Vite proxies `/api` to port 4310. Without the server the page falls back to browser-only storage; Excel export needs the server.
+For front-end development, run `npm run ops:server` in one terminal and `npm run dev` in another, then open the Vite URL followed by `/ops`. Vite proxies `/api` to port 4310. Without the server the page falls back to browser-only storage; in that local-only mode Excel export needs the server. If the two `VITE_SUPABASE_*` variables are present, the app chooses Supabase instead of this local server mode.
 
 ### What is inside
 
@@ -98,7 +113,7 @@ The full guide, including assumptions and the current limitations, is in [`docs/
 
 ### Excel export
 
-With the local server running, **Excel export** in the top bar (or Settings) downloads a styled workbook generated from the current records: Overview, Weekly performance, Sales, Deliveries, Days worked, Returns, Promotion costs, By merchandiser, By outlet, By flavour, Settings & lists. It is a snapshot — re-export after new entries. The tracker writes the previous data file to `.bak` before each save; JSON backups are available from Settings. A workbook generated from sample data is in [`docs/Naturday-Operations-example.xlsx`](docs/Naturday-Operations-example.xlsx).
+**Excel export** in the top bar (or Settings) downloads a styled workbook generated from the current records: Overview, Weekly performance, Sales, Deliveries, Days worked, Returns, Promotion costs, By merchandiser, By outlet, By flavour, Settings & lists. In local mode it uses the local server; in Supabase/Vercel mode the Vercel function at `/api/ops/export` builds it from the signed-in browser's current state. It is a snapshot — re-export after new entries. The local tracker writes the previous data file to `.bak` before each save; JSON backups are available from Settings. A workbook generated from sample data is in [`docs/Naturday-Operations-example.xlsx`](docs/Naturday-Operations-example.xlsx).
 
 ### Checks
 

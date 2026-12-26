@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/ops", "destination": "/index.html" },
+    { "source": "/ops/:path*", "destination": "/index.html" },
+    { "source": "/products", "destination": "/index.html" },
+    { "source": "/products.html", "destination": "/index.html" }
+  ]
+}

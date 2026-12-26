@@ -4,6 +4,8 @@ The `/ops` area of the Tswaanda site is a simple internal system for the Naturda
 
 It is served from the same React app as the public website but is **not linked from the public navigation** and is marked `noindex`.
 
+For **sharing across devices**, use the Supabase + Vercel setup in [`supabase-vercel-setup.md`](./supabase-vercel-setup.md). The rest of this guide describes the app's screens and formulas; the local-server instructions below are the offline/single-computer mode used when Supabase is not configured.
+
 ![Naturday operations overview](./screenshots/overview.png)
 
 *The screenshots and [Naturday-Operations-example.xlsx](./Naturday-Operations-example.xlsx) use illustrative sample entries. A fresh tracker starts empty.*
@@ -152,6 +154,10 @@ The cap and rates are settings, not hard-coded. Airtime and the coordination fee
 - **Delivery pulse** on the Overview — all-time figures.
 
 ## 5. Data, backups and Excel
+
+### Cloud mode
+
+When `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` are set, the tracker requires a Supabase sign-in and stores the shared state in the Supabase table `ops_state` instead of the local JSON file. The same app then works on every signed-in device. Excel export goes through the Vercel function `/api/ops/export`. See [`supabase-vercel-setup.md`](./supabase-vercel-setup.md) for setup, users and migration from local data.
 
 ### Where the records live
 

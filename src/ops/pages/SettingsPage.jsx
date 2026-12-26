@@ -392,7 +392,17 @@ function FlavourModal({ open, record, onClose, onSaved }) {
 }
 
 export default function SettingsPage() {
-  const { state, mode, update, saving, error: saveError } = useOps();
+  const {
+    state,
+    mode,
+    update,
+    saving,
+    error: saveError,
+    user,
+    signOut,
+    exporting,
+    exportExcel,
+  } = useOps();
   const [draft, setDraft] = useState(() => settingsToDraft(state.settings));
   const [settingsError, setSettingsError] = useState("");
   const [flash, setFlash] = useState("");
@@ -512,6 +522,13 @@ export default function SettingsPage() {
           cannot see it and Excel export is unavailable. To use shared local-server storage, run{" "}
           <code>npm run ops</code> in the project folder and open{" "}
           <code>http://localhost:4310/ops</code>.
+        </Notice>
+      ) : null}
+
+      {mode === "supabase" ? (
+        <Notice tone="success" icon="check" className="ops-content__notice">
+          Cloud sync is active — signed in as <strong>{user?.email || "your account"}</strong>.
+          Everyone who signs in to this tracker sees the same records.
         </Notice>
       ) : null}
 
@@ -727,13 +744,35 @@ export default function SettingsPage() {
 
       <Card
         title="Data & backups"
-        subtitle="Your records live outside the public website: in the local tracker file, or in this browser if the server is not running."
+        subtitle={
+          mode === "supabase"
+            ? "Your records are shared securely in Supabase. Every signed-in device sees the same data."
+            : "Your records live outside the public website: in the local tracker file, or in this browser if the server is not running."
+        }
       >
+        {mode === "supabase" ? (
+          <div className="ops-account">
+            <div>
+              <p className="ops-eyebrow">Cloud account</p>
+              <strong className="ops-account__email">{user?.email || "Signed in"}</strong>
+            </div>
+            <Button variant="outline" size="sm" onClick={signOut}>
+              Sign out
+            </Button>
+          </div>
+        ) : null}
+
         <div className="ops-backup-actions">
-          {mode === "server" ? (
-            <a className="ops-btn ops-btn--primary ops-btn--md" href="/api/ops/export.xlsx">
-              Download Excel workbook
-            </a>
+          {mode === "server" || mode === "supabase" ? (
+            <Button
+              variant="primary"
+              size="md"
+              icon="download"
+              onClick={exportExcel}
+              disabled={exporting}
+            >
+              {exporting ? "Building workbook…" : "Download Excel workbook"}
+            </Button>
           ) : null}
           <Button variant="outline" icon="download" onClick={downloadJson}>
             Download JSON backup

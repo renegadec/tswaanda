@@ -2145,6 +2145,197 @@ select.ops-input {
   line-height: 1.6;
 }
 
+.ops-account {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  border: 1px solid var(--op-line);
+  border-radius: 14px;
+  background: #f7f9f3;
+}
+
+.ops-account .ops-eyebrow {
+  margin-bottom: 2px;
+}
+
+.ops-account__email {
+  color: var(--op-ink);
+  font-size: 0.82rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.ops-toast--error {
+  background: #7e2e24;
+}
+
+/* --------------------------------------------------------------------------
+   Supabase sign-in screen
+   -------------------------------------------------------------------------- */
+
+.ops-auth {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  min-height: 100vh;
+  background: var(--op-bg);
+  color: var(--op-ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.ops-auth *,
+.ops-auth *::before,
+.ops-auth *::after {
+  box-sizing: border-box;
+}
+
+.ops-auth h1,
+.ops-auth h2,
+.ops-auth p {
+  margin: 0;
+}
+
+.ops-auth__story {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 44px;
+  padding: clamp(28px, 5vw, 70px);
+  background:
+    radial-gradient(600px 360px at 100% 0%, rgba(104, 173, 127, 0.3), transparent 68%),
+    linear-gradient(150deg, #173f2c 0%, #0d2f20 100%);
+  color: #f7f5e8;
+}
+
+.ops-auth__logo {
+  width: 152px;
+  height: auto;
+}
+
+.ops-auth__intro {
+  max-width: 590px;
+}
+
+.ops-auth__story .ops-eyebrow {
+  color: #9fcaab;
+}
+
+.ops-auth__title {
+  color: #fffdf2;
+  font-size: clamp(2.4rem, 4.5vw, 4.3rem);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1.01;
+  text-wrap: balance;
+}
+
+.ops-auth__copy {
+  max-width: 48ch;
+  margin-top: 17px;
+  color: rgba(246, 248, 236, 0.72);
+  font-size: clamp(0.86rem, 1.1vw, 0.96rem);
+  line-height: 1.68;
+}
+
+.ops-auth__points {
+  display: grid;
+  gap: 13px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.ops-auth__points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 50ch;
+  color: rgba(245, 248, 235, 0.78);
+  font-size: 0.77rem;
+  line-height: 1.6;
+}
+
+.ops-auth__point-icon {
+  display: grid;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: #a8d8b4;
+}
+
+.ops-auth__main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(24px, 4vw, 54px);
+}
+
+.ops-auth__card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: min(455px, 100%);
+  padding: clamp(24px, 3.2vw, 36px);
+  border: 1px solid var(--op-line);
+  border-radius: 26px;
+  background: #fff;
+  box-shadow: var(--op-shadow);
+}
+
+.ops-auth__heading {
+  color: var(--op-ink);
+  font-size: clamp(1.45rem, 2.2vw, 1.8rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.ops-auth__sub {
+  color: var(--op-muted);
+  font-size: 0.8rem;
+  line-height: 1.62;
+}
+
+.ops-auth__fine {
+  color: var(--op-muted);
+  font-size: 0.68rem;
+  line-height: 1.62;
+}
+
+.ops-auth__fine strong {
+  color: var(--op-ink);
+  font-weight: 600;
+}
+
+.ops-auth__submit {
+  width: 100%;
+  margin-top: 2px;
+}
+
+.ops-auth__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.ops-auth--solo {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.ops-auth--solo .ops-auth__main {
+  min-height: 100vh;
+}
+
 /* --------------------------------------------------------------------------
    Responsive
    -------------------------------------------------------------------------- */
@@ -2257,6 +2448,38 @@ select.ops-input {
 
   .ops-toast {
     top: 158px;
+  }
+
+  .ops-auth {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ops-auth__story {
+    gap: 22px;
+    padding: 26px 22px 25px;
+  }
+
+  .ops-auth__logo {
+    width: 124px;
+  }
+
+  .ops-auth__title {
+    font-size: clamp(2rem, 6vw, 2.7rem);
+  }
+
+  .ops-auth__points {
+    display: none;
+  }
+
+  .ops-auth__main {
+    align-items: flex-start;
+    padding: 0 16px 32px;
+  }
+
+  .ops-auth__card {
+    width: 100%;
+    max-width: none;
+    border-radius: 20px;
   }
 }
 
