@@ -28,4 +28,11 @@ export default defineConfig({
   // Set VITE_BASE_PATH=/repo-name/ when building for a GitHub project page.
   base: process.env.VITE_BASE_PATH || "/",
   plugins: [react(), spaFallback()],
+  server: {
+    // The optional local ops server keeps records in .data/ops-data.json.
+    // Run it with a second terminal: `npm run ops:server`.
+    proxy: {
+      "/api": `http://127.0.0.1:${process.env.OPS_PORT || 4310}`,
+    },
+  },
 });

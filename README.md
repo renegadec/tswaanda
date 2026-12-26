@@ -1,8 +1,8 @@
 # Tswaanda — React website
 
-A two-page React website for Tswaanda, a **fresh farm produce, product distribution and logistics** business.
+A two-page React website for Tswaanda, a **fresh farm produce, product distribution and logistics** business — plus a private, local operations tracker for Naturday at `/ops`.
 
-Built with **React 19**, **Vite 8** and **React Router 7**. There is no CSS framework and no backend — the styling is the original hand-written `styles.css`.
+Built with **React 19**, **Vite 8** and **React Router 7**. There is no CSS framework. The public site is static; a small optional Node server powers the internal operations tracker and its Excel export. The styling is the original hand-written `styles.css` plus `src/ops/ops.css` for the tracker.
 
 ## Run it locally
 
@@ -41,6 +41,73 @@ The production files are written to `dist/`. Upload the contents of that folder 
 - `public/.nojekyll` is included for GitHub Pages deployments.
 
 Links to the old `/products.html` URL are redirected to `/products` in the app. Unknown routes redirect to the homepage.
+
+## Naturday operations tracker — `/ops`
+
+An internal system for recording what merchandisers sell, what was delivered and when, days worked, returns and promotion costs — and turning those entries into stock, target, commission and cost analysis.
+
+It is deliberately **not linked from the public navigation** and is marked noindex. It lives at `/ops` in the same React app but lazy-loads in a separate chunk so the public website stays light.
+
+### Start it
+
+```bash
+npm install
+npm run ops
+```
+
+Then open <http://localhost:4310/ops>. `npm run ops` builds the app and starts the local tracker server. Records are saved to `.data/ops-data.json` (git-ignored), with the previous good file kept as `.data/ops-data.json.bak`.
+
+Stop the server with `Ctrl+C`. Restart with `npm run ops:server` if the build is already current.
+
+To use it on a phone or another computer on the same Wi-Fi:
+
+```bash
+OPS_HOST=0.0.0.0 npm run ops
+```
+
+The server prints the LAN links. It has **no login**, so only do this on a trusted network and switch it off when finished.
+
+For front-end development, run `npm run ops:server` in one terminal and `npm run dev` in another, then open the Vite URL followed by `/ops`. Vite proxies `/api` to port 4310. Without the server the page falls back to browser-only storage; Excel export needs the server.
+
+### What is inside
+
+- **Overview** — net cases sold, cases delivered, stock on hand, target attainment, a weekly delivered-vs-sold chart, flavour mix, stock watch, the period cost estimate, recent activity and delivery pulse.
+- **Quick entry** — one small form for a sale, a delivery or days worked. Sales and deliveries take cases by flavour with −/+ buttons, so one reporting visit becomes one record.
+- **Sales** — the sales ledger with filters, editing, deletion, and a separate Returns & credits ledger.
+- **Deliveries** — the delivery ledger with date, reference, outlet, received-by, flavour lines, cases and wholesale value.
+- **Pay & costs** — pick any Monday–Sunday week: days, base fee, weekly target, commission, transport, coordination fee and the week's estimated Naturday bill. Add promotion/sampling costs here.
+- **Analysis** — weekly performance, by-merchandiser, by-outlet, by-flavour/stock cover, cost breakdown and delivery analysis.
+- **Settings** — rates & targets, merchandisers, outlets (with optional weekly target overrides), flavours, JSON backup/restore, clear records and the Excel download.
+
+The tracker starts pre-filled with the setup from your Naturday chat: **Debra**, the **Gain** outlet and the **Apple / Mango / Guava** flavours. Rename or extend these in Settings.
+
+### How the calculations work
+
+- A week runs **Monday to Sunday**.
+- **Net cases sold** = gross cases sold − returns/credits.
+- **Target** = the outlet's weekly target (default 100 cases per outlet) for each outlet that had a sale or a day worked in that week.
+- **Target attainment** = net cases sold ÷ target. A week with no target has no attainment.
+- **Commission** = for each outlet, cases over target × $0.40; summed per merchandiser-week and capped at $20. Defaults are editable in Settings.
+- **Base fee** = days logged × $12. **Transport** = days logged at a non-base outlet × $3, capped at $15 per merchandiser-week.
+- **Coordination fee** = $25 per active merchandiser-week. **Airtime** = $10 per active merchandiser-month.
+- **Stock** = all-time deliveries − net sales, by flavour. **Cover days** uses average daily net sales over the last 14 days; the low-stock flag threshold is editable.
+- **Total programme cost** = base fees + commission + transport + coordination fee + airtime + promotion extras. It excludes the cost of buying the stock from Naturday.
+- Weekly tables are selected by the Monday that starts the week. Sales, delivery, return and days totals use the actual date of each record.
+
+The full guide, including assumptions and the current limitations, is in [`docs/naturday-operations.md`](docs/naturday-operations.md).
+
+### Excel export
+
+With the local server running, **Excel export** in the top bar (or Settings) downloads a styled workbook generated from the current records: Overview, Weekly performance, Sales, Deliveries, Days worked, Returns, Promotion costs, By merchandiser, By outlet, By flavour, Settings & lists. It is a snapshot — re-export after new entries. The tracker writes the previous data file to `.bak` before each save; JSON backups are available from Settings. A workbook generated from sample data is in [`docs/Naturday-Operations-example.xlsx`](docs/Naturday-Operations-example.xlsx).
+
+### Checks
+
+```bash
+npm run test:ops
+npm run build
+```
+
+The tests cover week/date helpers, net sales and returns, target and commission maths, the commission cap, second-outlet transport, stock cover, delivery timing and empty-state totals.
 
 ## Brand basics
 
