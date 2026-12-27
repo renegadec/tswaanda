@@ -2,24 +2,36 @@
 
 A design exploration of the public landing page, made in [Zoba](https://zoba.dev/). It is a **draft design**, not yet wired into the React homepage.
 
-- **Design:** [`tswaanda-home.zob`](./tswaanda-home.zob) — 283 layers, two artboards: `Home, desktop` (1440 wide) and `Home, phone` (402 wide).
+- **Design:** [`tswaanda-home.zob`](./tswaanda-home.zob) — two artboards: `Home, desktop` (1440 wide) and `Home, phone` (402 wide).
 - **Preview:** [`previews/home-desktop.png`](./previews/home-desktop.png) · [`previews/home-phone.png`](./previews/home-phone.png)
 
-## The idea: the good route
+## The idea: everything on the shelf got there somehow
 
-The page is arranged like a delivery route. A stop strip carries the reader from **Farm gate → Tswaanda → Shelf → Kitchen → Venue**; the four sections are numbered stops; the service rows use small route discs. The headline keeps the existing Tswaanda line, *“Great products need a better route.”*
+The previous concept made Tswaanda look like a fresh-produce delivery company. This route is deliberately **product-agnostic**: Tswaanda moves whatever belongs on a shop, wholesale or venue shelf, and handles the hard middle part.
 
-- **Palette:** Tswaanda green `#178843`, its darker text green, brand brown `#B26D30`, warm paper `#F4EFE1`, forest green `#123B29`, gold `#EBC15A`.
-- **Type:** Overpass (road-sign display) and Figtree (reading), with Overpass Mono for stop numbers.
-- **Content:** All facts and copy came from the existing homepage — no invented customers, numbers or claims. The two partner names are Gain and Metropeach.
-- **Photograph:** *Carts loaded with fruits and vegetables for sale in Harare* by Cecil Dzwowa, CC BY-SA 4.0, Wikimedia Commons. It is marked in the design footer. It is a representative Harare photo, not a claimed Tswaanda site photo.
-- **Tone:** The Home and Services “One partner. Every mile.” line and the existing fresh-produce and contact copy remain.
+The hero says what every supply-chain person already knows — **“Everything on the shelf got there somehow.”** — then the headline promise: **“Let’s make that route simpler.”** The hero illustration is a paper **product-route ticket**: Supplier → Tswaanda → Shop / wholesaler / venue → **HANDLED.** No stock photo, no farmer or cart; the object itself is the logistics system.
+
+The route idea keeps working down the page:
+
+- **What moves** shows the growing, multi-category range: fresh produce, drinks & food, wholesale essentials. The copy states that fresh produce is part of the mix, not the whole story.
+- **What we do** covers distribution, logistics and trade support — with “From source to shelf.” now rather than “farm gate”.
+- **Easier by design** is the business case: *“Less chasing. More selling.”* One partner for the whole route means fewer handoffs, while keeping Gain and Metropeach as partners.
+- **Let’s get it moving** keeps both contact routes, and the contact copy now addresses shop and wholesale suppliers as well as produce suppliers.
+
+A stop strip and the four numbered section stops make the page a single continuous route:
+**Supplier → Tswaanda → Shelf → Kitchen → Venue.**
+
+## Design details
+
+- **Palette:** Tswaanda green `#178843`, darker text green, brand brown `#B26D30`, warm paper `#F4EFE1`, forest green `#123B29`, gold `#EBC15A`.
+- **Type:** Overpass for road-sign display, Figtree for reading, Overpass Mono for ticket / transfer details.
+- **Content basis:** Copy is adapted from the existing Tswaanda homepage and product page. Naturday is described as juice, which matches the current Products page. No customer names, statistics or testimonials have been invented.
+- **Category labels** — Fresh produce, Drinks & food, Wholesale essentials — are a broad placeholder range for this concept; change them to Tswaanda’s exact current categories before implementation.
 
 ## Working on it
 
 ```bash
 zoba open designs/tswaanda-home.zob
-# or, from the Zoba app, choose the file in this folder
 ```
 
 The design uses shared variables, so editing a colour in Zoba updates both artboards. Re-export the previews after a change:
@@ -29,4 +41,4 @@ zoba export designs/tswaanda-home.zob "Home, desktop" --to designs/previews/home
 zoba export designs/tswaanda-home.zob "Home, phone" --to designs/previews/home-phone.png --scale 1
 ```
 
-Zoba's `check` is clean apart from one unused palette token (`ink-faint`).
+Zoba's `check` has no errors. It notes only unused tokens from the previous revision and the unused stock-photo asset.
