@@ -1,6 +1,6 @@
-# Tswaanda homepage redesign — Zoba draft
+# Tswaanda homepage redesign — Zoba source
 
-A design exploration of the public landing page, made in [Zoba](https://zoba.dev/). It is a **draft design**, not yet wired into the React homepage.
+A design exploration of the public landing page, made in [Zoba](https://zoba.dev/). The approved design is now implemented in the React homepage (`src/pages/HomePage.jsx`, `src/components/Header.jsx`, `src/components/Footer.jsx` and the `hp-` section of `src/styles.css`). The Zoba file remains the editable source of truth for visual changes.
 
 - **Design:** [`tswaanda-home.zob`](./tswaanda-home.zob) — two artboards: `Home, desktop` (1440 wide) and `Home, phone` (402 wide).
 - **Preview:** [`previews/home-desktop.png`](./previews/home-desktop.png) · [`previews/home-phone.png`](./previews/home-phone.png)
@@ -26,7 +26,7 @@ A stop strip and the four numbered section stops make the page a single continuo
 - **Palette:** Tswaanda green `#178843`, darker text green, brand brown `#B26D30`, warm paper `#F4EFE1`, forest green `#123B29`, gold `#EBC15A`.
 - **Type:** Overpass for road-sign display, Figtree for reading, Overpass Mono for ticket / transfer details.
 - **Content basis:** Copy is adapted from the existing Tswaanda homepage and product page. Naturday is described as juice, which matches the current Products page. No customer names, statistics or testimonials have been invented.
-- **Category labels** — Fresh produce, Drinks & food, Wholesale essentials — are a broad placeholder range for this concept; change them to Tswaanda’s exact current categories before implementation.
+- **Category labels** — Fresh produce, Drinks & food, Wholesale essentials — are broad placeholder labels for this concept; update them in both Zoba and the React array when Tswaanda’s exact current categories are confirmed.
 
 ## Working on it
 

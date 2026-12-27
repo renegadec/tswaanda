@@ -1,52 +1,27 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
 import logoLight from "../assets/tswaanda-logo-light.png";
-import { ArrowUp } from "./Icons.jsx";
 
 export default function Footer() {
-  const { pathname } = useLocation();
   const year = new Date().getFullYear();
 
   return (
-    <footer className="site-footer">
-      <div className="container">
-        <div className="site-footer__top">
-          <div className="site-footer__brand">
-            <Link className="brand brand--footer" to="/#top" aria-label="Tswaanda — home">
-              <img
-                className="brand__logo"
-                src={logoLight}
-                width="1000"
-                height="186"
-                alt=""
-              />
-            </Link>
-            <p>
-              Fresh farm produce &amp; product distribution.
-              <br />
-              From source to shelf.
-            </p>
-          </div>
-
-          <div className="site-footer__contact">
-            <p className="site-footer__label">Say hello</p>
-            <a href="mailto:cn@tswaanda.com">cn@tswaanda.com</a>
-            <p className="site-footer__label">Based in</p>
-            <p>Harare, Zimbabwe</p>
-          </div>
-
-          <Link className="site-footer__top-link" to={`${pathname}#top`}>
-            Back to top
-            <ArrowUp />
+    <footer className="hp-footer">
+      <div className="hp-container">
+        <div className="hp-footer__top">
+          <Link className="hp-brand hp-brand--footer" to="/#top" aria-label="Tswaanda — home">
+            <img src={logoLight} width="1000" height="186" alt="" />
           </Link>
+          <p className="hp-footer__tagline">
+            Product distribution <span aria-hidden="true">·</span> Logistics{" "}
+            <span aria-hidden="true">·</span> Trade support
+          </p>
         </div>
 
-        <div className="site-footer__wordmark" aria-hidden="true" />
-
-        <div className="site-footer__bottom">
+        <div className="hp-footer__bottom">
           <p>
-            © <span id="year">{year}</span> Tswaanda. All rights reserved.
+            © {year} Tswaanda. Harare, Zimbabwe.
           </p>
-          <p>Fresh produce · Distribution · Logistics · Harare, Zimbabwe.</p>
+          <p>Everything on the shelf got there somehow.</p>
         </div>
       </div>
     </footer>

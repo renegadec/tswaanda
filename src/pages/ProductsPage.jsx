@@ -99,7 +99,7 @@ export default function ProductsPage() {
               </h2>
             </div>
             <p className="produce__intro" data-reveal="">
-              Fresh farm produce is at the heart of what Tswaanda distributes. We bring
+              Fresh farm produce is one part of what Tswaanda distributes. We bring
               seasonal fruit, vegetables, leafy greens and herbs from growers to the
               shops, kitchens, and communities that need them.
             </p>

@@ -1,317 +1,373 @@
-import { Fragment } from "react";
 import { Link } from "react-router-dom";
-import HeroArt from "../components/HeroArt.jsx";
 import usePageMeta from "../hooks/usePageMeta.js";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  CarrotIcon,
-  FruitIcon,
-  GreensIcon,
-  ServiceDistributionIcon,
-  ServiceLogisticsIcon,
-  ServiceSupportIcon,
-  Star,
-} from "../components/Icons.jsx";
+import { ArrowRight, ArrowUpRight } from "../components/Icons.jsx";
 
-const marqueeItems = [
-  "Fresh farm produce",
-  "Product distribution",
-  "Logistics",
-  "Delivery",
-  "Trade support",
-  "Farm to shelf",
-];
+const routeStops = ["Supplier", "Tswaanda", "Shelf", "Kitchen", "Venue"];
 
-const produceCategories = [
-  { name: "Fruit", note: "Seasonal picks", Icon: FruitIcon },
-  { name: "Vegetables", note: "Farm fresh", Icon: CarrotIcon },
-  { name: "Leafy greens & herbs", note: "Crisp & leafy", Icon: GreensIcon },
+const rangeItems = [
+  {
+    name: "Fresh produce",
+    note: "Fruit, vegetables, greens & herbs",
+    to: "/products#produce",
+  },
+  {
+    name: "Drinks & food",
+    note: "Naturday juice and more",
+    to: "/products#naturday",
+  },
+  {
+    name: "Wholesale essentials",
+    note: "Everyday goods for shops & venues",
+    to: "/products",
+  },
 ];
 
 const services = [
   {
+    number: "01",
     title: "Product distribution",
-    tag: "From farm gate to shelf.",
+    tag: "From source to shelf.",
     copy: "We move fresh farm produce and quality products from growers and suppliers to the venues, stores, and stockists that need them.",
-    Icon: ServiceDistributionIcon,
   },
   {
+    number: "02",
     title: "Logistics",
     tag: "The miles in between.",
     copy: "Orders, stock movement, and delivery planned as one. We keep the handoffs simple and the turnaround tight.",
-    Icon: ServiceLogisticsIcon,
   },
   {
+    number: "03",
     title: "Trade support",
     tag: "More than a drop-off.",
     copy: "Straight answers, responsive communication, and support that doesn’t stop when the delivery is signed for.",
-    Icon: ServiceSupportIcon,
   },
 ];
 
 const partners = ["Gain", "Metropeach"];
 
-function MarqueeGroup() {
+const contactRoutes = [
+  {
+    title: "Fresh produce",
+    sub: "Sourcing or supplying fruit, vegetables, greens and herbs",
+    href: "mailto:cn@tswaanda.com?subject=Fresh%20produce%20enquiry",
+  },
+  {
+    title: "Distribution partnership",
+    sub: "For brands and suppliers who need a route to market",
+    href: "mailto:cn@tswaanda.com?subject=Distribution%20partnership%20enquiry",
+  },
+];
+
+// Relative bar widths for the barcode on the route ticket.
+const barcodeWidths = [3, 1, 2, 1, 4, 2, 1, 3, 1, 2, 4, 1, 2, 3, 1, 2, 1, 4, 2, 1, 3, 2, 1, 2, 4, 1];
+
+function Kicker({ number, children, light = false }) {
   return (
-    <div className="marquee__group">
-      {marqueeItems.map((item) => (
-        <Fragment key={item}>
-          <span>{item}</span>
-          <Star />
-        </Fragment>
-      ))}
+    <p className={`hp-kicker${light ? " hp-kicker--light" : ""}`}>
+      <span>{number}</span>
+      <span aria-hidden="true" className="hp-kicker__slash">
+        /
+      </span>
+      <span>{children}</span>
+    </p>
+  );
+}
+
+function RouteTicket() {
+  return (
+    <div className="hp-ticket-stage">
+      <div
+        className="hp-ticket"
+        role="img"
+        aria-label="Product route: from supplier, via Tswaanda, to a shop, wholesaler or venue. Handled."
+      >
+        <div className="hp-ticket__top">
+          <span>Product route</span>
+          <span>TSW / 001</span>
+        </div>
+
+        <div className="hp-ticket__rule" />
+
+        <div className="hp-ticket__field">
+          <span className="hp-ticket__label">From</span>
+          <span className="hp-ticket__supplier">Supplier</span>
+        </div>
+
+        <div className="hp-ticket__field">
+          <span className="hp-ticket__label">Via</span>
+          <span className="hp-ticket__brand">TSWAANDA</span>
+          <span className="hp-ticket__via-copy">We collect. We move. We follow through.</span>
+        </div>
+
+        <div className="hp-ticket__field">
+          <span className="hp-ticket__label">To</span>
+          <span className="hp-ticket__destination">Shop, wholesaler, venue</span>
+        </div>
+
+        <div className="hp-ticket__rule" />
+        <span className="hp-ticket__handled">HANDLED.</span>
+
+        <div className="hp-ticket__bottom">
+          <div className="hp-barcode" aria-hidden="true">
+            {barcodeWidths.map((width, index) => (
+              <span key={index} style={{ flexGrow: width }} />
+            ))}
+          </div>
+          <span className="hp-ticket__stamp">
+            One route.
+            <br />
+            Every product.
+          </span>
+        </div>
+      </div>
     </div>
   );
 }
 
 export default function HomePage() {
   usePageMeta({
-    title: "Tswaanda — Fresh Farm Produce, Distribution & Logistics",
+    title: "Tswaanda — Product Distribution & Logistics",
     description:
-      "Tswaanda distributes fresh farm produce and quality products across Zimbabwe, with reliable distribution and logistics from farm gate and supplier to shelf.",
-    ogTitle: "Tswaanda — Fresh Farm Produce, Distribution & Logistics",
-    ogDescription: "Fresh farm produce and quality products, moved from source to shelf.",
+      "Tswaanda moves products — from fresh farm produce to everyday shop and wholesale goods — from suppliers and brands to the shelves that need them.",
+    ogTitle: "Tswaanda — Product Distribution & Logistics",
+    ogDescription: "Everything on the shelf got there somehow. Tswaanda makes that route simpler.",
   });
 
   return (
-    <main id="main">
-      <section className="hero container" aria-labelledby="hero-title">
-        <div className="hero__copy">
-          <p className="hero__eyebrow" data-reveal="">
-            <span className="pulse" aria-hidden="true" />
-            <span className="hero__eyebrow-copy">
-              <span>Harare, Zimbabwe</span>
-              <span className="sep" aria-hidden="true">
-                ·
-              </span>
-              <span>Product distribution &amp; logistics</span>
-            </span>
+    <main id="main" className="hp-page">
+      <section className="hp-hero" aria-labelledby="hero-title">
+        <div className="hp-container hp-hero__grid">
+          <p className="hp-hero__eyebrow" data-reveal="">
+            Harare, Zimbabwe <span aria-hidden="true">·</span> Distribution &amp; logistics
           </p>
 
-          <h1 className="hero__title" id="hero-title" data-reveal="">
-            Great products
-            <br />
-            need a
-            <br />
-            <em>better route.</em>
+          <h1 className="hp-hero__title" id="hero-title" data-reveal="">
+            <span>Everything</span>
+            <span>on the shelf</span>
+            <span>got there</span>
+            <span className="hp-hero__title-accent">somehow.</span>
           </h1>
 
-          <p className="hero__lede" data-reveal="">
-            Tswaanda gets fresh farm produce and quality products from the farm gate and
-            supplier to the shelves, kitchens, and venues that need them — and keeps every
-            order moving.
+          <p className="hp-hero__proposition" data-reveal="">
+            Let’s make that route simpler.
           </p>
 
-          <div className="hero__actions" data-reveal="">
-            <Link className="btn btn--primary" to="/#contact">
+          <div className="hp-hero__visual" data-reveal="">
+            <RouteTicket />
+          </div>
+
+          <p className="hp-hero__lede" data-reveal="">
+            Tswaanda moves products from suppliers and brands to the shelves, wholesalers,
+            kitchens and venues that need them — one partner for the whole route.
+          </p>
+
+          <div className="hp-hero__actions" data-reveal="">
+            <Link className="hp-button hp-button--primary" to="/#contact">
               Partner with us
               <ArrowRight />
             </Link>
-            <Link className="text-link text-link--right" to="/products">
+            <Link className="hp-text-link" to="/products">
               Explore our products
-              <ArrowRight />
+              <ArrowUpRight />
             </Link>
           </div>
 
-          <div className="hero__foot" data-reveal="">
-            <span className="hero__foot-rule" aria-hidden="true" />
-            <p>
-              Fresh produce <span aria-hidden="true">·</span> Distribution{" "}
-              <span aria-hidden="true">·</span> Logistics
-            </p>
-          </div>
-        </div>
-
-        <div className="hero__visual" data-reveal="">
-          <HeroArt />
+          <p className="hp-hero__fact" data-reveal="">
+            <span className="hp-hero__fact-rule" aria-hidden="true" />
+            One partner. Every mile.
+          </p>
         </div>
       </section>
 
-      <div className="marquee" aria-hidden="true">
-        <div className="marquee__track">
-          <MarqueeGroup />
-          <MarqueeGroup />
+      <div className="hp-route-strip" aria-hidden="true">
+        <div className="hp-container hp-route-strip__inner">
+          {routeStops.map((stop, index) => (
+            <span className="hp-route-strip__part" key={stop}>
+              <span className="hp-route-strip__stop">{stop}</span>
+              {index < routeStops.length - 1 && (
+                <span className="hp-route-strip__arrow">→</span>
+              )}
+            </span>
+          ))}
         </div>
       </div>
 
-      <section className="fresh section" id="fresh" aria-labelledby="fresh-title">
-        <div className="container fresh__grid">
-          <div className="fresh__copy">
-            <p className="section-label section-label--dark" data-reveal="">
-              <span>01</span> Fresh farm produce
-            </p>
-            <h2 id="fresh-title" data-reveal="">
-              Fresh from the farm.
-              <br />
-              <em>Ready for the shelf.</em>
-            </h2>
-            <p className="fresh__lede" data-reveal="">
-              Fresh farm produce is a core part of what Tswaanda distributes.
-            </p>
-            <p className="fresh__body" data-reveal="">
-              We connect growers with the shops, kitchens, and communities that need good
-              food — and take care of the route in between.
-            </p>
-            <Link className="text-link text-link--right" to="/products" data-reveal="">
-              See what we distribute
-              <ArrowRight />
-            </Link>
-          </div>
-
-          <div className="fresh__panel" data-reveal="">
-            <p className="fresh__panel-label">Fresh on the route</p>
-            <ul className="fresh__list">
-              {produceCategories.map(({ name, note, Icon }) => (
-                <li className="fresh__item" key={name}>
-                  <span className="produce-icon" aria-hidden="true">
-                    <Icon />
-                  </span>
-                  <span className="fresh__item-name">{name}</span>
-                  <span className="fresh__item-note">{note}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="fresh__panel-note">
-              Availability follows the season.{" "}
-              <a href="mailto:cn@tswaanda.com?subject=Fresh%20produce%20enquiry">
-                Ask what’s fresh <span aria-hidden="true">↗</span>
-              </a>
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="services section" id="services" aria-labelledby="services-title">
-        <div className="container">
-          <div className="services__head">
-            <div>
-              <p className="section-label section-label--light" data-reveal="">
-                <span>02</span> What we do
-              </p>
-              <h2 id="services-title" data-reveal="">
-                One partner.
+      <section className="hp-range" id="fresh" aria-labelledby="range-title">
+        <div className="hp-container">
+          <div className="hp-range__head">
+            <div className="hp-range__title-group" data-reveal="">
+              <Kicker number="01">What moves</Kicker>
+              <h2 id="range-title" className="hp-range__title">
+                A growing range.
                 <br />
-                <em>Every mile.</em>
+                <span>One route.</span>
               </h2>
             </div>
-            <p className="services__intro" data-reveal="">
-              Tswaanda takes care of the movement between source and shelf — from fresh
-              farm produce to quality products — so orders arrive, shelves stay stocked,
-              and reordering gets easier.
-            </p>
-          </div>
 
-          <div className="services__grid">
-            {services.map(({ title, tag, copy, Icon }, index) => (
-              <article className="service" data-reveal="" key={title}>
-                <div className="service__top">
-                  <span className="service__icon" aria-hidden="true">
-                    <Icon />
-                  </span>
-                  <span className="service__num">{String(index + 1).padStart(2, "0")}</span>
-                </div>
-                <h3>{title}</h3>
-                <p className="service__tag">{tag}</p>
-                <p className="service__copy">{copy}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="partners section" id="partners" aria-labelledby="partners-title">
-        <div className="container">
-          <div className="partners__head">
-            <div>
-              <p className="section-label" data-reveal="">
-                <span>03</span> Partners we work with
+            <div className="hp-range__copy" data-reveal="">
+              <p className="hp-range__lede">
+                From fresh farm produce to the everyday products on shop and wholesale
+                shelves — Tswaanda moves more than you might think.
               </p>
-              <h2 id="partners-title" data-reveal="">
-                Stronger on the
-                <br />
-                <em>same route.</em>
-              </h2>
-            </div>
-            <div className="partners__aside">
-              <p data-reveal="">
-                We work with established retail and wholesale partners to get quality
-                products and fresh farm produce onto more shelves.
+              <p className="hp-range__body">
+                We connect suppliers and brands with the shops, wholesalers, kitchens and
+                venues that need them — and take care of the route in between.
               </p>
-              <Link className="text-link text-link--right" to="/#contact" data-reveal="">
-                Become a partner
-                <ArrowRight />
+              <Link className="hp-text-link" to="/products">
+                See what we distribute
+                <ArrowUpRight />
               </Link>
             </div>
           </div>
 
-          <ul className="partners__grid" aria-label="Our partners">
+          <ul className="hp-range__list" aria-label="What Tswaanda moves">
+            {rangeItems.map((item, index) => (
+              <li className="hp-range__item" key={item.name}>
+                <Link
+                  className="hp-range__row"
+                  to={item.to}
+                  aria-label={`${item.name} — ${item.note}`}
+                  data-reveal=""
+                >
+                  <span className="hp-range__num" aria-hidden="true">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span className="hp-range__name">{item.name}</span>
+                  <span className="hp-range__note">{item.note}</span>
+                  <span className="hp-range__arrow" aria-hidden="true">
+                    <ArrowRight />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+
+          <div className="hp-range__foot" data-reveal="">
+            <span>The range keeps growing.</span>
+            <a
+              className="hp-text-link hp-text-link--small"
+              href="mailto:cn@tswaanda.com?subject=Product%20range%20enquiry"
+            >
+              Ask what’s new
+              <ArrowUpRight />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section className="hp-services" id="services" aria-labelledby="services-title">
+        <div className="hp-container">
+          <div className="hp-services__head">
+            <div data-reveal="">
+              <Kicker number="02" light>
+                What we do
+              </Kicker>
+              <h2 id="services-title" className="hp-services__title">
+                One partner.
+                <br />
+                <span>Every mile.</span>
+              </h2>
+            </div>
+            <p className="hp-services__intro" data-reveal="">
+              Tswaanda takes care of the movement between source and shelf — whether it’s
+              fresh farm produce or the everyday products in shops and wholesalers — so
+              orders arrive, shelves stay stocked, and reordering gets easier.
+            </p>
+          </div>
+
+          <ol className="hp-services__list">
+            {services.map((service) => (
+              <li className="hp-service" key={service.title} data-reveal="">
+                <span className="hp-service__num" aria-hidden="true">
+                  {service.number}
+                </span>
+                <div className="hp-service__title-group">
+                  <h3>{service.title}</h3>
+                  <p className="hp-service__tag">{service.tag}</p>
+                </div>
+                <p className="hp-service__copy">{service.copy}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="hp-ease" id="partners" aria-labelledby="ease-title">
+        <div className="hp-container">
+          <div className="hp-ease__head">
+            <div className="hp-ease__title-group" data-reveal="">
+              <Kicker number="03">Easier by design</Kicker>
+              <h2 id="ease-title" className="hp-ease__title">
+                Less chasing.
+                <br />
+                <span>More selling.</span>
+              </h2>
+            </div>
+
+            <div className="hp-ease__aside" data-reveal="">
+              <p>
+                One partner for the whole route means fewer handoffs to chase and more
+                time for what you do best. We work with established retail and wholesale
+                partners to get quality products and fresh farm produce onto more
+                shelves.
+              </p>
+              <Link className="hp-text-link" to="/#contact">
+                Become a partner
+                <ArrowUpRight />
+              </Link>
+            </div>
+          </div>
+
+          <ul className="hp-partners" aria-label="Our partners">
             {partners.map((partner) => (
-              <li className="partner" data-reveal="" key={partner}>
-                <span className="partner__label">Partner</span>
-                <h3 className="partner__name">{partner}</h3>
+              <li className="hp-partner" key={partner} data-reveal="">
+                <span className="hp-partner__label">Partner</span>
+                <h3 className="hp-partner__name">{partner}</h3>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      <section className="contact section" id="contact" aria-labelledby="contact-title">
-        <div className="container contact__grid">
-          <div className="contact__copy">
-            <p className="section-label" data-reveal="">
-              <span>04</span> Let’s talk
-            </p>
-            <h2 id="contact-title" data-reveal="">
-              Let’s get it
-              <br />
-              <em>moving.</em>
-            </h2>
-            <p data-reveal="">
-              Sourcing or supplying fresh farm produce, or looking for a distribution and
-              logistics partner for your own product? Tell us what needs to move — and
+      <section className="hp-contact" id="contact" aria-labelledby="contact-title">
+        <div className="hp-container">
+          <div className="hp-contact__head">
+            <div className="hp-contact__title-group" data-reveal="">
+              <Kicker number="04" light>
+                Let’s talk
+              </Kicker>
+              <h2 id="contact-title" className="hp-contact__title">
+                Let’s get it
+                <br />
+                <span>moving.</span>
+              </h2>
+            </div>
+
+            <p className="hp-contact__copy" data-reveal="">
+              Supplying or sourcing products for shops, wholesalers and venues, or looking
+              for a distribution partner for your brand? Tell us what needs to move — and
               where it needs to get to.
             </p>
           </div>
 
-          <div className="contact-card" data-reveal="">
-            <p className="contact-card__label">Start a conversation</p>
-
-            <a
-              className="contact-route"
-              href="mailto:cn@tswaanda.com?subject=Fresh%20produce%20enquiry"
-            >
-              <span className="contact-route__num" aria-hidden="true">
-                01
-              </span>
-              <span className="contact-route__text">
-                <span className="contact-route__title">Fresh produce</span>
-                <span className="contact-route__sub">
-                  Sourcing or supplying fruit, vegetables, greens and herbs
+          <div className="hp-contact__routes" data-reveal="">
+            {contactRoutes.map((route) => (
+              <a className="hp-contact__route" href={route.href} key={route.title}>
+                <span className="hp-contact__route-text">
+                  <span className="hp-contact__route-title">{route.title}</span>
+                  <span className="hp-contact__route-sub">{route.sub}</span>
                 </span>
-              </span>
+                <ArrowUpRight />
+              </a>
+            ))}
+          </div>
+
+          <div className="hp-contact__email-line" data-reveal="">
+            <span>Start a conversation</span>
+            <a href="mailto:cn@tswaanda.com">
+              cn@tswaanda.com
               <ArrowUpRight />
             </a>
-
-            <a
-              className="contact-route"
-              href="mailto:cn@tswaanda.com?subject=Distribution%20partnership%20enquiry"
-            >
-              <span className="contact-route__num" aria-hidden="true">
-                02
-              </span>
-              <span className="contact-route__text">
-                <span className="contact-route__title">Distribution partnership</span>
-                <span className="contact-route__sub">
-                  For brands and suppliers who need a route to market
-                </span>
-              </span>
-              <ArrowUpRight />
-            </a>
-
-            <p className="contact-card__foot">
-              Or email <a href="mailto:cn@tswaanda.com">cn@tswaanda.com</a> directly.
-            </p>
           </div>
         </div>
       </section>

@@ -128,7 +128,7 @@ The tests cover week/date helpers, net sales and returns, target and commission 
 
 ## Brand basics
 
-- **Font:** Poppins, self-hosted (weights 400, 500, 600, 700, 800).
+- **Fonts:** the redesigned public homepage and shared navigation use Overpass (display), Figtree (reading) and Overpass Mono (route labels), all self-hosted. The product detail page and tracker retain Poppins.
 - **Primary colour:** `#178843`
 - **Secondary colour:** `#b26d30`
 - Remaining page colours are neutral white/paper and dark ink, plus tonal shades of the two brand colours used in illustrations.
@@ -139,13 +139,16 @@ The tests cover week/date helpers, net sales and returns, target and commission 
 
 ### Homepage — `/`
 
-- Hero for Tswaanda’s distribution and logistics business, with fresh farm produce in the opening message and illustration.
-- **Fresh farm produce** section: produce categories (fruit; vegetables; leafy greens and herbs) and a direct produce enquiry link.
+![Tswaanda homepage — Everything on the shelf got there somehow](./docs/screenshots/homepage-desktop.png)
+
+- **“Everything on the shelf got there somehow.”** A product-agnostic hero with a route-ticket illustration showing Supplier → Tswaanda → shop, wholesaler or venue.
+- **What moves**: the growing range in three working categories — fresh produce, drinks & food, and wholesale essentials.
 - **What we do**: product distribution, logistics, and trade support.
-- **Partners we work with**: Gain and Metropeach.
-- **Contact card** with prefilled email routes:
+- **Easier by design**: *Less chasing. More selling.* — plus the Gain and Metropeach partner names.
+- **Contact routes** with prefilled emails:
   - Fresh produce → `mailto:cn@tswaanda.com?subject=Fresh%20produce%20enquiry`
   - Distribution partnership → `mailto:cn@tswaanda.com?subject=Distribution%20partnership%20enquiry`
+- A simplified header with a working mobile menu and a slim footer that repeats the route line.
 
 ### Products page — `/products`
 
@@ -158,21 +161,21 @@ There is intentionally no signup form or backend; all conversion goes through em
 
 ## Editing
 
-- Page copy and section data live in `src/pages/HomePage.jsx` and `src/pages/ProductsPage.jsx`. The services, produce categories and marquee items are plain arrays at the top of those files.
+- Page copy and section data live in `src/pages/HomePage.jsx` and `src/pages/ProductsPage.jsx`. The route stops, range categories and services are plain arrays at the top of `HomePage.jsx`.
 - Shared layout is in `src/components/Header.jsx` and `src/components/Footer.jsx`.
-- Small icons are in `src/components/Icons.jsx`; the large hero illustration and seal are in `src/components/HeroArt.jsx`.
+- Small icons are in `src/components/Icons.jsx`. `HeroArt.jsx` is the previous illustration and is no longer used by the homepage.
 - Per-route document titles and social descriptions are handled by `src/hooks/usePageMeta.js`.
 - `src/components/ScrollManager.jsx` makes links such as `/#fresh` and `/products#naturday` scroll to the right section after navigation. `ScrollToTop` behaviour is handled in the same place.
 - `src/components/RevealManager.jsx` recreates the original reveal-on-scroll animation.
-- All design tokens (colours, type, spacing) are at the top of `src/styles.css` under `:root`.
+- Original design tokens are at the top of `src/styles.css` under `:root`. The homepage redesign tokens use the `--hp-` prefix near the bottom of the same file; the new font tokens are `--font-road`, `--font-read` and `--font-code`.
 - Brand colour tokens are `--green` and `--brown`.
 - The header/footer logo images are `src/assets/tswaanda-logo.png` and `src/assets/tswaanda-logo-light.png`. Replace those two files (and `public/favicon.svg` if needed) to update the branding.
-- Fonts are in `src/assets/fonts/`; Poppins is licensed under the SIL Open Font License and the licence file sits alongside the font files.
+- Fonts are in `src/assets/fonts/`; Poppins, Overpass, Overpass Mono and Figtree are self-hosted under the SIL Open Font License, with the licence files alongside them.
 
 ## Things to review before sharing widely
 
 - **Partner names:** Gain and Metropeach are shown as simple typographic cards. Confirm both names and swap in official logos when available.
-- **Produce categories:** Fruit, vegetables, and leafy greens & herbs are working category labels. Adjust them to match what Tswaanda actually distributes.
+- **Range categories:** Fresh produce, Drinks & food, and Wholesale essentials are working labels on the new homepage. Swap them for Tswaanda’s confirmed categories before treating the range as final.
 - **Fresh-produce copy:** check that the claims about connecting growers and moving fresh produce match current operations.
 - **Naturday pricing and payment terms are not shown.** The page says “Request trade pricing” instead of publishing a price. Add them when confirmed.
 - **Naturday artwork is illustrative.** The label card is a custom SVG, not official Naturday packaging. Replace it with official product artwork when available.
@@ -197,7 +200,7 @@ src/
   pages/                    HomePage.jsx and ProductsPage.jsx
   components/               Header, Footer, Icons, HeroArt, ScrollManager, RevealManager
   hooks/usePageMeta.js      per-route title and description updates
-  assets/                   Poppins fonts, logo files, grain texture
+  assets/                   Poppins, Overpass, Figtree and Overpass Mono fonts; logo files; grain texture
   styles.css                layout, colour, type and responsive styles
 ```
 
@@ -206,6 +209,5 @@ src/
 - Production build completes with Vite, including a generated `dist/404.html`.
 - Both routes render without console or page errors.
 - Client-side navigation, in-page section links, initial deep links with hashes, the old `/products.html` redirect and unknown-route fallback work.
-- Both routes pass axe-core accessibility audits on desktop and mobile: no violations.
-- Both routes are responsive from 320px to 1920px with no horizontal overflow.
-- Rendered homepage and products text matches the previous static site; page heights at the tested widths are unchanged.
+- The redesigned homepage — including the ticket, range links, mobile menu and route strip — passes axe-core WCAG A/AA checks on desktop and phone.
+- The homepage is responsive from 320px to 1920px with no horizontal overflow; the phone ticket reflows below 360px rather than clipping.
