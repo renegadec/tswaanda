@@ -138,10 +138,6 @@ export default function HomePage() {
     <main id="main" className="hp-page">
       <section className="hp-hero" aria-labelledby="hero-title">
         <div className="hp-container hp-hero__grid">
-          <p className="hp-hero__eyebrow" data-reveal="">
-            Harare, Zimbabwe <span aria-hidden="true">·</span> Distribution &amp; logistics
-          </p>
-
           <h1 className="hp-hero__title" id="hero-title" data-reveal="">
             <span>Everything</span>
             <span>on the shelf</span>

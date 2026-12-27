@@ -32,7 +32,6 @@
 {"layer":"micaau3b","in":"6f4lrajs","type":"text","text":"↗","font":"Figtree","size":16,"weight":600,"fill":"$cream"}
 {"layer":"djjevvqy","in":"26hpwkjv","type":"frame","name":"Hero","w":"fill","layout":"row","gap":46,"padding":[48,80,84,80],"align":"center"}
 {"layer":"ycwo77kr","in":"djjevvqy","type":"frame","name":"Hero copy","w":"fill","layout":"column","gap":22}
-{"layer":"mpl83wpt","in":"ycwo77kr","type":"text","name":"Hero eyebrow","text":"HARARE, ZIMBABWE   ·   DISTRIBUTION & LOGISTICS","font":"Figtree","size":12,"weight":700,"tracking":1.44,"fill":"$accent-dark"}
 {"layer":"ovz11s86","in":"ycwo77kr","type":"frame","name":"Hero title","layout":"column"}
 {"layer":"xtnukojo","in":"ovz11s86","type":"text","name":"Title line 1","text":"Everything\non the shelf\ngot there","font":"Overpass","size":104,"weight":800,"lineHeight":0.93,"tracking":-4.68,"fill":"$ink"}
 {"layer":"px1m8qoi","in":"ovz11s86","type":"text","name":"Title line 2","text":"somehow.","font":"Overpass","size":104,"weight":800,"lineHeight":0.93,"tracking":-4.68,"fill":"$accent"}
@@ -224,7 +223,6 @@
 {"layer":"f6ylgdrb","in":"kj4zr9ed","type":"text","text":"Menu","font":"Figtree","size":13,"weight":600,"fill":"$ink"}
 {"layer":"1bv0p8x8","in":"kj4zr9ed","type":"icon","w":22,"h":22,"icon":"menu","fill":"$ink"}
 {"layer":"w0kkbyxd","in":"z090uef0","type":"frame","name":"Phone hero","w":"fill","layout":"column","gap":20,"padding":[32,20]}
-{"layer":"w8o2p3sw","in":"w0kkbyxd","type":"text","w":"fill","text":"HARARE, ZIMBABWE  ·  DISTRIBUTION & LOGISTICS","font":"Figtree","size":10,"weight":700,"tracking":0.8,"fill":"$accent-dark"}
 {"layer":"pxs1b742","in":"w0kkbyxd","type":"frame","name":"Phone hero title","w":"fill","layout":"column"}
 {"layer":"v1dxflnt","in":"pxs1b742","type":"text","w":"fill","text":"Everything\non the shelf\ngot there","font":"Overpass","size":47,"weight":800,"lineHeight":0.94,"tracking":-1.88,"fill":"$ink"}
 {"layer":"8j7c7ghd","in":"pxs1b742","type":"text","w":"fill","text":"somehow.","font":"Overpass","size":47,"weight":800,"lineHeight":0.94,"tracking":-1.88,"fill":"$accent"}
