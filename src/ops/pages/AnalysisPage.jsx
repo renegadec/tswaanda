@@ -108,7 +108,7 @@ export default function AnalysisPage() {
           >
             <p>
               Record deliveries, sales and days worked first. Every table on this page is
-              recalculated from those records — there is nothing else to maintain.
+              recalculated from those records. There is nothing else to maintain.
             </p>
           </EmptyState>
         </Card>
@@ -162,7 +162,7 @@ export default function AnalysisPage() {
 
           <Card
             title="Weekly performance"
-            subtitle="Sales, delivery, targets and pay — grouped Monday to Sunday"
+            subtitle="Sales, delivery, targets and pay, grouped Monday to Sunday"
           >
             {weeklyNewestFirst.length ? (
               <TableWrap>
@@ -350,7 +350,7 @@ export default function AnalysisPage() {
               Sell-through is all-time net sales ÷ deliveries. Average daily sales and cover use
               the last 14 days; a low-stock flag is raised at {state.settings.lowStockDays ?? 7} days
               of cover or less. Stock assumes credits recorded as returns are back in the outlet's
-              stock — use the Returns tab for adjustments.
+              stock. Use the Returns tab for adjustments.
             </p>
           </Card>
 

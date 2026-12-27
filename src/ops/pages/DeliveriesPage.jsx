@@ -94,7 +94,7 @@ export default function DeliveriesPage() {
       <PageHeader
         eyebrow="Naturday · Records"
         title="Deliveries"
-        description="Every case that landed at an outlet — the date, the delivery note and the flavours it contained."
+        description="Every case that landed at an outlet: the date, the delivery note and the flavours it contained."
       >
         <Button icon="plus" onClick={() => setModal({ open: true, record: null })}>
           Add delivery

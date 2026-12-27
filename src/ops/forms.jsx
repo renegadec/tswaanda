@@ -710,7 +710,7 @@ export function ExpenseFormModal({ open, onClose, entry = null, defaultDate, onS
       open={open}
       onClose={onClose}
       title={entry ? "Edit cost" : "Add a promotion cost"}
-      subtitle="Use this for sampling, POS materials and other extras — not the automatic fees."
+      subtitle="Use this for sampling, POS materials and other extras, not the automatic fees."
       footer={
         <>
           <Button variant="quiet" onClick={onClose}>

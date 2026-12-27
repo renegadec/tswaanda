@@ -245,7 +245,7 @@ export default function OverviewPage() {
         <PageHeader
           eyebrow="Naturday · Distribution"
           title="Operations overview"
-          description="Sales, deliveries, stock and pay — all in one calm view."
+          description="Sales, deliveries, stock and pay in one calm view."
         />
         <WelcomePanel />
       </>

@@ -313,7 +313,7 @@ export function OpsProvider({ children }) {
       } catch (err) {
         setError(
           targetMode === "supabase"
-            ? "Couldn't save to Supabase. Your changes are kept in this browser — refresh and try again."
+            ? "Couldn't save to Supabase. Your changes are kept in this browser. Refresh and try again."
             : "Couldn't reach the tracker server. Your changes are kept in this browser; try saving again when the server is back."
         );
       } finally {

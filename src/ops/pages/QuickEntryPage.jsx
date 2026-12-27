@@ -92,7 +92,7 @@ function SaleQuickForm() {
     setSuccess(
       `${formatWhole(parsed.items.reduce((sum, item) => sum + item.cases, 0))} cases saved for ${formatDate(
         date
-      )} — ${detail}.`
+      )}: ${detail}.`
     );
     setQuantities({});
     setNotes("");
@@ -222,7 +222,7 @@ function DeliveryQuickForm() {
     update((prev) => ({ ...prev, deliveries: [...prev.deliveries, record] }));
 
     setSuccess(
-      `Delivery saved for ${formatDate(date)} — ${formatWhole(
+      `Delivery saved for ${formatDate(date)}: ${formatWhole(
         parsed.items.reduce((sum, item) => sum + item.cases, 0)
       )} cases received at ${outlets.find((item) => item.id === outletId)?.name || "the outlet"}.`
     );

@@ -36,10 +36,10 @@ const naturdayFacts = [
 
 export default function ProductsPage() {
   usePageMeta({
-    title: "Products we distribute — Tswaanda",
+    title: "Products we distribute | Tswaanda",
     description:
       "Explore the fresh farm produce and Naturday juice distributed by Tswaanda in Harare, Zimbabwe.",
-    ogTitle: "Products we distribute — Tswaanda",
+    ogTitle: "Products we distribute | Tswaanda",
     ogDescription:
       "Fresh farm produce and Naturday juice, moved by Tswaanda from source to shelf.",
   });

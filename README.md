@@ -175,7 +175,7 @@ There is intentionally no signup form or backend; all conversion goes through em
 ## Things to review before sharing widely
 
 - **Partner names:** Gain and Metropeach are shown as simple typographic cards. Confirm both names and swap in official logos when available.
-- **Range categories:** Fresh produce, Drinks & food, and Wholesale essentials are working labels on the new homepage. Swap them for Tswaanda’s confirmed categories before treating the range as final.
+- **Range categories:** Fresh produce, Fast Moving Consumer Goods, and Product Merchandising are the labels currently shown on the homepage and in the Zoba source.
 - **Fresh-produce copy:** check that the claims about connecting growers and moving fresh produce match current operations.
 - **Naturday pricing and payment terms are not shown.** The page says “Request trade pricing” instead of publishing a price. Add them when confirmed.
 - **Naturday artwork is illustrative.** The label card is a custom SVG, not official Naturday packaging. Replace it with official product artwork when available.

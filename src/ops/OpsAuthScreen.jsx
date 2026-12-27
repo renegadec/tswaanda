@@ -4,7 +4,7 @@ import { useOps } from "./store.jsx";
 import { Button, Field, Icon } from "./ui.jsx";
 
 const POINTS = [
-  ["users", "Built for the Naturday team — everyone sees the same records."],
+  ["users", "Built for the Naturday team. Everyone sees the same records."],
   ["chart", "Sales, deliveries, stock, targets and commission stay in sync."],
   ["box", "Works on phones, tablets and computers with one sign-in."],
 ];
@@ -28,7 +28,7 @@ export default function OpsAuthScreen() {
           <p className="ops-eyebrow">Naturday operations</p>
           <h1 className="ops-auth__title">One shared place for the numbers.</h1>
           <p className="ops-auth__copy">
-            Record sales, deliveries and days worked from any device — and see the same picture as
+            Record sales, deliveries and days worked from any device, and see the same picture as
             the rest of the team.
           </p>
         </div>

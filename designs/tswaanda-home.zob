@@ -37,7 +37,7 @@
 {"layer":"xtnukojo","in":"ovz11s86","type":"text","name":"Title line 1","text":"Everything\non the shelf\ngot there","font":"Overpass","size":104,"weight":800,"lineHeight":0.93,"tracking":-4.68,"fill":"$ink"}
 {"layer":"px1m8qoi","in":"ovz11s86","type":"text","name":"Title line 2","text":"somehow.","font":"Overpass","size":104,"weight":800,"lineHeight":0.93,"tracking":-4.68,"fill":"$accent"}
 {"layer":"sin1g862","in":"ycwo77kr","type":"text","name":"Hero proposition","text":"Let’s make that route simpler.","font":"Overpass","size":30,"weight":700,"tracking":-0.6,"fill":"$accent-dark"}
-{"layer":"hji27e8s","in":"ycwo77kr","type":"text","name":"Hero lede","w":570,"text":"Tswaanda moves products from suppliers and brands to the shelves, wholesalers, kitchens and venues that need them — one partner for the whole route.","font":"Figtree","size":18,"lineHeight":1.55,"fill":"$ink-soft"}
+{"layer":"hji27e8s","in":"ycwo77kr","type":"text","name":"Hero lede","w":570,"text":"Tswaanda moves products from suppliers and brands to the shelves, wholesalers, kitchens and venues that need them, one partner for the whole route.","font":"Figtree","size":18,"lineHeight":1.55,"fill":"$ink-soft"}
 {"layer":"rhwbzdm3","in":"ycwo77kr","type":"frame","name":"Hero actions","layout":"row","gap":24,"align":"center"}
 {"layer":"1g9coxoc","in":"rhwbzdm3","type":"frame","name":"Primary button","layout":"row","gap":12,"padding":[16,22],"align":"center","fill":"$accent","radius":4}
 {"layer":"29lqubbs","in":"1g9coxoc","type":"text","text":"Partner with us","font":"Figtree","size":15,"weight":700,"fill":"$on-accent"}
@@ -111,8 +111,8 @@
 {"layer":"t4lxp0a8","in":"xacxyuxx","type":"text","name":"Fresh title 1","text":"A growing range.","font":"Overpass","size":76,"weight":800,"lineHeight":0.98,"tracking":-3.04,"fill":"$ink"}
 {"layer":"wtr1o7ul","in":"xacxyuxx","type":"text","name":"Fresh title 2","text":"One route.","font":"Overpass","size":76,"weight":800,"lineHeight":0.98,"tracking":-3.04,"fill":"$accent"}
 {"layer":"q3eo0uwt","in":"v7w47dn3","type":"frame","name":"Fresh copy","w":420,"layout":"column","gap":14}
-{"layer":"qb439a7o","in":"q3eo0uwt","type":"text","w":"fill","text":"From fresh farm produce to the everyday products on shop and wholesale shelves — Tswaanda moves more than you might think.","font":"Figtree","size":22,"weight":600,"lineHeight":1.32,"fill":"$ink"}
-{"layer":"7tnecic2","in":"q3eo0uwt","type":"text","w":"fill","text":"We connect suppliers and brands with the shops, wholesalers, kitchens and venues that need them — and take care of the route in between.","font":"Figtree","size":16,"lineHeight":1.55,"fill":"$ink-soft"}
+{"layer":"qb439a7o","in":"q3eo0uwt","type":"text","w":"fill","text":"From fresh farm produce to the everyday products on shop and wholesale shelves, Tswaanda moves more than you might think.","font":"Figtree","size":22,"weight":600,"lineHeight":1.32,"fill":"$ink"}
+{"layer":"7tnecic2","in":"q3eo0uwt","type":"text","w":"fill","text":"We connect suppliers and brands with the shops, wholesalers, kitchens and venues that need them, and take care of the route in between.","font":"Figtree","size":16,"lineHeight":1.55,"fill":"$ink-soft"}
 {"layer":"2xgcm95p","in":"q3eo0uwt","type":"text","w":"fill","text":"See what we distribute  ↗","font":"Figtree","size":14,"weight":700,"underline":true,"fill":"$accent-dark"}
 {"layer":"dubopbw7","in":"5g6e73l7","type":"frame","name":"Produce list","w":"fill","layout":"column"}
 {"layer":"hkafa8to","in":"dubopbw7","type":"frame","name":"Produce row 1","w":"fill","layout":"row","gap":24,"padding":[24,0],"justify":"between","align":"center","stroke":{"paint":"$line","width":[1,0,0,0]}}
@@ -124,10 +124,10 @@
 {"layer":"qjbxioam","in":"ynvfwj2u","type":"text","text":"Fruit, vegetables, greens & herbs","font":"Figtree","size":17,"weight":500,"fill":"$ink-soft"}
 {"layer":"674sqs01","in":"ynvfwj2u","type":"text","text":"→","font":"Figtree","size":30,"weight":500,"fill":"$accent-dark"}
 {"layer":"pbn8ld1u","in":"dubopbw7","type":"frame","name":"Produce row 2","w":"fill","layout":"row","gap":24,"padding":[24,0],"justify":"between","align":"center","stroke":{"paint":"$line","width":[1,0,0,0]}}
-{"layer":"wncxzylw","in":"pbn8ld1u","type":"frame","name":"Produce name group","layout":"row","gap":24,"align":"center"}
+{"layer":"wncxzylw","in":"pbn8ld1u","type":"frame","name":"Produce name group","w":916,"layout":"row","gap":24,"align":"center"}
 {"layer":"otvsxzpi","in":"wncxzylw","type":"frame","name":"Produce disc","w":42,"h":42,"layout":"row","justify":"center","align":"center","fill":"$sunken","radius":99}
 {"layer":"dbphk1ou","in":"otvsxzpi","type":"text","text":"02","font":"Overpass Mono","size":13,"weight":600,"fill":"$second-ink"}
-{"layer":"4pqcgxdc","in":"wncxzylw","type":"text","name":"Produce name","text":"Drinks & food","font":"Overpass","size":66,"weight":800,"lineHeight":1,"tracking":-2.31,"fill":"$ink"}
+{"layer":"4pqcgxdc","in":"wncxzylw","type":"text","name":"Produce name","text":"Fast Moving Consumer Goods","font":"Overpass","size":66,"weight":800,"lineHeight":1,"tracking":-2.31,"fill":"$ink"}
 {"layer":"7h1dm6nw","in":"pbn8ld1u","type":"frame","name":"Produce note group","layout":"row","gap":32,"align":"center"}
 {"layer":"wgm9t4f3","in":"7h1dm6nw","type":"text","text":"Naturday juice and more","font":"Figtree","size":17,"weight":500,"fill":"$ink-soft"}
 {"layer":"7o6l8mfh","in":"7h1dm6nw","type":"text","text":"→","font":"Figtree","size":30,"weight":500,"fill":"$accent-dark"}
@@ -135,7 +135,7 @@
 {"layer":"29cyv3bk","in":"9vkw2yne","type":"frame","name":"Produce name group","layout":"row","gap":24,"align":"center"}
 {"layer":"qgbq8nls","in":"29cyv3bk","type":"frame","name":"Produce disc","w":42,"h":42,"layout":"row","justify":"center","align":"center","fill":"$sunken","radius":99}
 {"layer":"bvatm0ep","in":"qgbq8nls","type":"text","text":"03","font":"Overpass Mono","size":13,"weight":600,"fill":"$second-ink"}
-{"layer":"zgbqcby4","in":"29cyv3bk","type":"text","name":"Produce name","text":"Wholesale essentials","font":"Overpass","size":66,"weight":800,"lineHeight":1,"tracking":-2.31,"fill":"$ink"}
+{"layer":"zgbqcby4","in":"29cyv3bk","type":"text","name":"Produce name","text":"Product Merchandising","font":"Overpass","size":66,"weight":800,"lineHeight":1,"tracking":-2.31,"fill":"$ink"}
 {"layer":"bvnru6mt","in":"9vkw2yne","type":"frame","name":"Produce note group","layout":"row","gap":32,"align":"center"}
 {"layer":"myqkeej3","in":"bvnru6mt","type":"text","text":"Everyday goods for shops & venues","font":"Figtree","size":17,"weight":500,"fill":"$ink-soft"}
 {"layer":"e6ohicom","in":"bvnru6mt","type":"text","text":"→","font":"Figtree","size":30,"weight":500,"fill":"$accent-dark"}
@@ -149,7 +149,7 @@
 {"layer":"1k4wphk3","in":"guwojpiu","type":"frame","name":"Services title","layout":"column"}
 {"layer":"k6hp0z5c","in":"1k4wphk3","type":"text","text":"One partner.","font":"Overpass","size":78,"weight":800,"lineHeight":0.98,"tracking":-3.12,"fill":"$cream"}
 {"layer":"x85swm4n","in":"1k4wphk3","type":"text","text":"Every mile.","font":"Overpass","size":78,"weight":800,"lineHeight":0.98,"tracking":-3.12,"fill":"$gold"}
-{"layer":"r8y9c004","in":"z8kgm3mx","type":"text","name":"Services intro","w":470,"text":"Tswaanda takes care of the movement between source and shelf — whether it’s fresh farm produce or the everyday products in shops and wholesalers — so orders arrive, shelves stay stocked, and reordering gets easier.","font":"Figtree","size":17,"lineHeight":1.6,"fill":"$mint"}
+{"layer":"r8y9c004","in":"z8kgm3mx","type":"text","name":"Services intro","w":470,"text":"Tswaanda takes care of the movement between source and shelf. Whether it’s fresh farm produce or the everyday products in shops and wholesalers, orders arrive, shelves stay stocked, and reordering gets easier.","font":"Figtree","size":17,"lineHeight":1.6,"fill":"$mint"}
 {"layer":"q5yveak1","in":"6odmwh74","type":"frame","name":"Service stops","w":"fill","layout":"column"}
 {"layer":"lxv92yj9","in":"q5yveak1","type":"frame","name":"Service 01","w":"fill","layout":"row","gap":28,"padding":[28,0],"align":"center","stroke":{"paint":"#F8F3E42B","width":[1,0,0,0]}}
 {"layer":"bti2g9x3","in":"lxv92yj9","type":"frame","name":"Service stop","w":46,"h":46,"layout":"row","justify":"center","align":"center","stroke":{"paint":"$gold","width":1.5},"radius":99}
@@ -196,7 +196,7 @@
 {"layer":"di2tcxk8","in":"n4k90k5t","type":"frame","name":"Contact title","layout":"column"}
 {"layer":"6v8ldikx","in":"di2tcxk8","type":"text","text":"Let’s get it","font":"Overpass","size":94,"weight":800,"lineHeight":0.96,"tracking":-4.23,"fill":"$cream"}
 {"layer":"3789q2jx","in":"di2tcxk8","type":"text","text":"moving.","font":"Overpass","size":94,"weight":800,"lineHeight":0.96,"tracking":-4.23,"fill":"$gold"}
-{"layer":"vs20m1pj","in":"43fdj9rs","type":"text","name":"Contact copy","w":450,"text":"Supplying or sourcing products for shops, wholesalers and venues, or looking for a distribution partner for your brand? Tell us what needs to move — and where it needs to get to.","font":"Figtree","size":17,"lineHeight":1.55,"fill":"#BFDCC4"}
+{"layer":"vs20m1pj","in":"43fdj9rs","type":"text","name":"Contact copy","w":450,"text":"Supplying or sourcing products for shops, wholesalers and venues, or looking for a distribution partner for your brand? Tell us what needs to move and where it needs to get to.","font":"Figtree","size":17,"lineHeight":1.55,"fill":"#BFDCC4"}
 {"layer":"0xn8skj4","in":"d4vwwk1o","type":"frame","name":"Contact routes","w":"fill","layout":"row","gap":24}
 {"layer":"vck3l4dr","in":"0xn8skj4","type":"frame","name":"Contact route 1","w":"fill","layout":"row","gap":22,"padding":[25,26],"justify":"between","align":"center","fill":"$surface","radius":4}
 {"layer":"k113aijv","in":"vck3l4dr","type":"frame","name":"Contact route text","layout":"column","gap":7}
@@ -277,7 +277,7 @@
 {"layer":"x2vzinse","in":"4yh3ubqe","type":"rect","name":"Phone barcode bar","w":4.6,"h":23,"fill":"$ink"}
 {"layer":"6yr11rq5","in":"4yh3ubqe","type":"rect","name":"Phone barcode bar","w":1.15,"h":23,"fill":"$ink"}
 {"layer":"ts8vpc6k","in":"uvwt7szv","type":"text","text":"ONE ROUTE.\nEVERY PRODUCT.","font":"Overpass Mono","size":9,"weight":600,"lineHeight":1.35,"tracking":0.56,"textAlign":"right","fill":"$ink-soft"}
-{"layer":"7t75n7m4","in":"w0kkbyxd","type":"text","w":"fill","text":"Tswaanda moves products from suppliers and brands to the shelves, wholesalers, kitchens and venues that need them — one partner for the whole route.","font":"Figtree","size":16,"lineHeight":1.55,"fill":"$ink-soft"}
+{"layer":"7t75n7m4","in":"w0kkbyxd","type":"text","w":"fill","text":"Tswaanda moves products from suppliers and brands to the shelves, wholesalers, kitchens and venues that need them, one partner for the whole route.","font":"Figtree","size":16,"lineHeight":1.55,"fill":"$ink-soft"}
 {"layer":"lpguoz6d","in":"w0kkbyxd","type":"frame","name":"Phone hero actions","w":"fill","layout":"column","gap":14}
 {"layer":"vu7p9upv","in":"lpguoz6d","type":"frame","name":"Phone primary button","w":"fill","layout":"row","gap":10,"padding":[15,20],"justify":"center","align":"center","fill":"$accent","radius":4}
 {"layer":"wx24s899","in":"vu7p9upv","type":"text","text":"Partner with us","font":"Figtree","size":15,"weight":700,"fill":"$on-accent"}
@@ -301,8 +301,8 @@
 {"layer":"mejy1gre","in":"j1z0y9wt","type":"text","w":"fill","text":"01   /   WHAT MOVES","font":"Figtree","size":11,"weight":700,"tracking":1.32,"fill":"$accent-dark"}
 {"layer":"vk735nr9","in":"j1z0y9wt","type":"text","w":"fill","text":"A growing range.","font":"Overpass","size":39,"weight":800,"lineHeight":1,"tracking":-1.56,"fill":"$ink"}
 {"layer":"yr8dpjn8","in":"j1z0y9wt","type":"text","w":"fill","text":"One route.","font":"Overpass","size":39,"weight":800,"lineHeight":1,"tracking":-1.56,"fill":"$accent"}
-{"layer":"5qlsjdu3","in":"m473p0ja","type":"text","w":"fill","text":"From fresh farm produce to the everyday products on shop and wholesale shelves — Tswaanda moves more than you might think.","font":"Figtree","size":20,"weight":600,"lineHeight":1.35,"fill":"$ink"}
-{"layer":"zvmphomx","in":"m473p0ja","type":"text","w":"fill","text":"We connect suppliers and brands with the shops, wholesalers, kitchens and venues that need them — and take care of the route in between.","font":"Figtree","size":15.5,"lineHeight":1.55,"fill":"$ink-soft"}
+{"layer":"5qlsjdu3","in":"m473p0ja","type":"text","w":"fill","text":"From fresh farm produce to the everyday products on shop and wholesale shelves, Tswaanda moves more than you might think.","font":"Figtree","size":20,"weight":600,"lineHeight":1.35,"fill":"$ink"}
+{"layer":"zvmphomx","in":"m473p0ja","type":"text","w":"fill","text":"We connect suppliers and brands with the shops, wholesalers, kitchens and venues that need them, and take care of the route in between.","font":"Figtree","size":15.5,"lineHeight":1.55,"fill":"$ink-soft"}
 {"layer":"mczdc7mn","in":"m473p0ja","type":"text","text":"See what we distribute  ↗","font":"Figtree","size":14,"weight":700,"underline":true,"fill":"$accent-dark"}
 {"layer":"k6yfqplh","in":"m473p0ja","type":"frame","name":"Phone produce list","w":"fill","layout":"column"}
 {"layer":"iyha372t","in":"k6yfqplh","type":"frame","name":"Phone produce 1","w":"fill","layout":"column","gap":8,"padding":[17,0,0,0],"stroke":{"paint":"$line","width":[1,0,0,0]}}
@@ -315,13 +315,13 @@
 {"layer":"1yqj5qpz","in":"hi1j6ojt","type":"frame","name":"Phone produce line","w":"fill","layout":"row","gap":12,"align":"center"}
 {"layer":"kbvirput","in":"1yqj5qpz","type":"frame","name":"Phone produce disc","w":30,"h":30,"layout":"row","justify":"center","align":"center","fill":"$sunken","radius":99}
 {"layer":"ykei18zj","in":"kbvirput","type":"text","text":"02","font":"Overpass Mono","size":10,"weight":600,"fill":"$second-ink"}
-{"layer":"mjkqh9t5","in":"1yqj5qpz","type":"text","name":"Phone produce name","w":"fill","text":"Drinks & food","font":"Overpass","size":30,"weight":800,"lineHeight":1.05,"tracking":-1.12,"fill":"$ink"}
+{"layer":"mjkqh9t5","in":"1yqj5qpz","type":"text","name":"Phone produce name","w":"fill","text":"Fast Moving Consumer Goods","font":"Overpass","size":30,"weight":800,"lineHeight":1.05,"tracking":-1.12,"fill":"$ink"}
 {"layer":"ks53cdgi","in":"hi1j6ojt","type":"text","text":"Naturday juice and more","font":"Figtree","size":14,"weight":500,"fill":"$ink-soft"}
 {"layer":"21tj2lo8","in":"k6yfqplh","type":"frame","name":"Phone produce 3","w":"fill","layout":"column","gap":8,"padding":[17,0,0,0],"stroke":{"paint":"$line","width":[1,0,0,0]}}
 {"layer":"n3gt9gti","in":"21tj2lo8","type":"frame","name":"Phone produce line","w":"fill","layout":"row","gap":12,"align":"center"}
 {"layer":"zgaspr4y","in":"n3gt9gti","type":"frame","name":"Phone produce disc","w":30,"h":30,"layout":"row","justify":"center","align":"center","fill":"$sunken","radius":99}
 {"layer":"63qc7e1o","in":"zgaspr4y","type":"text","text":"03","font":"Overpass Mono","size":10,"weight":600,"fill":"$second-ink"}
-{"layer":"mzqbvrfu","in":"n3gt9gti","type":"text","name":"Phone produce name","w":"fill","text":"Wholesale essentials","font":"Overpass","size":30,"weight":800,"lineHeight":1.05,"tracking":-0.98,"fill":"$ink"}
+{"layer":"mzqbvrfu","in":"n3gt9gti","type":"text","name":"Phone produce name","w":"fill","text":"Product Merchandising","font":"Overpass","size":30,"weight":800,"lineHeight":1.05,"tracking":-0.98,"fill":"$ink"}
 {"layer":"t6h1jm74","in":"21tj2lo8","type":"text","text":"Everyday goods for shops & venues","font":"Figtree","size":14,"weight":500,"fill":"$ink-soft"}
 {"layer":"1zic0zzx","in":"m473p0ja","type":"frame","name":"Phone fresh foot","w":"fill","layout":"column","gap":6,"padding":[20,0,0,0],"stroke":{"paint":"$line","width":[1,0,0,0]}}
 {"layer":"4eb12j3g","in":"1zic0zzx","type":"text","text":"The range keeps growing.","font":"Figtree","size":13,"fill":"$ink-soft"}
@@ -331,7 +331,7 @@
 {"layer":"tvxs4x36","in":"b0umv96w","type":"text","w":"fill","text":"02   /   WHAT WE DO","font":"Figtree","size":11,"weight":700,"tracking":1.32,"fill":"$mint"}
 {"layer":"ut5izqvp","in":"b0umv96w","type":"text","w":"fill","text":"One partner.","font":"Overpass","size":43,"weight":800,"lineHeight":1,"tracking":-1.72,"fill":"$cream"}
 {"layer":"u859p2eh","in":"b0umv96w","type":"text","w":"fill","text":"Every mile.","font":"Overpass","size":43,"weight":800,"lineHeight":1,"tracking":-1.72,"fill":"$gold"}
-{"layer":"956461as","in":"f3nh1cb9","type":"text","w":"fill","text":"Tswaanda takes care of the movement between source and shelf — whether it’s fresh farm produce or the everyday products in shops and wholesalers — so orders arrive, shelves stay stocked, and reordering gets easier.","font":"Figtree","size":15.5,"lineHeight":1.55,"fill":"$mint"}
+{"layer":"956461as","in":"f3nh1cb9","type":"text","w":"fill","text":"Tswaanda takes care of the movement between source and shelf. Whether it’s fresh farm produce or the everyday products in shops and wholesalers, orders arrive, shelves stay stocked, and reordering gets easier.","font":"Figtree","size":15.5,"lineHeight":1.55,"fill":"$mint"}
 {"layer":"dgc56nva","in":"f3nh1cb9","type":"frame","name":"Phone service list","w":"fill","layout":"column","gap":22}
 {"layer":"c3sq2a4f","in":"dgc56nva","type":"frame","name":"Phone service 01","w":"fill","layout":"column","gap":10,"padding":[22,0,0,0],"stroke":{"paint":"#F8F3E42B","width":[1,0,0,0]}}
 {"layer":"qiifmvn8","in":"c3sq2a4f","type":"frame","name":"Phone service head","w":"fill","layout":"row","gap":14,"align":"center"}
@@ -373,7 +373,7 @@
 {"layer":"gu26mkmt","in":"141j16sk","type":"text","w":"fill","text":"04   /   LET’S TALK","font":"Figtree","size":11,"weight":700,"tracking":1.32,"fill":"#F0D183"}
 {"layer":"2vbvwg0v","in":"141j16sk","type":"text","w":"fill","text":"Let’s get it","font":"Overpass","size":48,"weight":800,"lineHeight":0.98,"tracking":-2.16,"fill":"$cream"}
 {"layer":"5eoslzht","in":"141j16sk","type":"text","w":"fill","text":"moving.","font":"Overpass","size":48,"weight":800,"lineHeight":0.98,"tracking":-2.16,"fill":"$gold"}
-{"layer":"nyi91oly","in":"1krcbsk4","type":"text","w":"fill","text":"Supplying or sourcing products for shops, wholesalers and venues, or looking for a distribution partner for your brand? Tell us what needs to move — and where it needs to get to.","font":"Figtree","size":15.5,"lineHeight":1.55,"fill":"#BFDCC4"}
+{"layer":"nyi91oly","in":"1krcbsk4","type":"text","w":"fill","text":"Supplying or sourcing products for shops, wholesalers and venues, or looking for a distribution partner for your brand? Tell us what needs to move and where it needs to get to.","font":"Figtree","size":15.5,"lineHeight":1.55,"fill":"#BFDCC4"}
 {"layer":"8fs20i7j","in":"1krcbsk4","type":"frame","name":"Phone contact routes","w":"fill","layout":"column","gap":14}
 {"layer":"n5y4imkr","in":"8fs20i7j","type":"frame","name":"Phone contact route","w":"fill","layout":"row","gap":16,"padding":[20,18],"justify":"between","align":"center","fill":"$surface","radius":4}
 {"layer":"dsnyb6ry","in":"n5y4imkr","type":"frame","name":"Phone contact route text","w":"fill","layout":"column","gap":5}

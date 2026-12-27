@@ -31,7 +31,7 @@ const RATE_FIELDS = [
   {
     key: "daysPerWeek",
     label: "Contracted service days per week",
-    hint: "Reference only — the current arrangement is 6 Gain working days.",
+    hint: "Reference only. The current arrangement is 6 Gain working days.",
     step: "1",
   },
   {
@@ -203,7 +203,7 @@ function MerchandiserModal({ open, record, onClose, onSaved }) {
           </Field>
         </div>
         <ActiveCheck checked={active} onChange={setActive}>
-          Active — show this merchandiser in new entries
+          Active: show this merchandiser in new entries
         </ActiveCheck>
         {error ? (
           <p className="ops-form__error" role="alert">
@@ -305,7 +305,7 @@ function OutletModal({ open, record, onClose, onSaved }) {
           />
         </Field>
         <ActiveCheck checked={active} onChange={setActive}>
-          Active — show this outlet in new entries
+          Active: show this outlet in new entries
         </ActiveCheck>
         {error ? (
           <p className="ops-form__error" role="alert">
@@ -379,7 +379,7 @@ function FlavourModal({ open, record, onClose, onSaved }) {
           />
         </Field>
         <ActiveCheck checked={active} onChange={setActive}>
-          Active — show this flavour in new entries
+          Active: show this flavour in new entries
         </ActiveCheck>
         {error ? (
           <p className="ops-form__error" role="alert">
@@ -527,7 +527,7 @@ export default function SettingsPage() {
 
       {mode === "supabase" ? (
         <Notice tone="success" icon="check" className="ops-content__notice">
-          Cloud sync is active — signed in as <strong>{user?.email || "your account"}</strong>.
+          Cloud sync is active. Signed in as <strong>{user?.email || "your account"}</strong>.
           Everyone who signs in to this tracker sees the same records.
         </Notice>
       ) : null}
@@ -808,7 +808,7 @@ export default function SettingsPage() {
 
       <p className="ops-footnote">
         This is a working operations tool, not legal, tax or accounting advice. The allowance and
-        commission settings follow the Naturday arrangement discussed in your chat — adjust them
+        commission settings follow the Naturday arrangement discussed in your chat. Adjust them
         here whenever the commercial terms change.
       </p>
 

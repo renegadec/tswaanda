@@ -11,12 +11,12 @@ const rangeItems = [
     to: "/products#produce",
   },
   {
-    name: "Drinks & food",
+    name: "Fast Moving Consumer Goods",
     note: "Naturday juice and more",
     to: "/products#naturday",
   },
   {
-    name: "Wholesale essentials",
+    name: "Product Merchandising",
     note: "Everyday goods for shops & venues",
     to: "/products",
   },
@@ -126,10 +126,10 @@ function RouteTicket() {
 
 export default function HomePage() {
   usePageMeta({
-    title: "Tswaanda — Product Distribution & Logistics",
+    title: "Tswaanda | Product Distribution & Logistics",
     description:
-      "Tswaanda moves products — from fresh farm produce to everyday shop and wholesale goods — from suppliers and brands to the shelves that need them.",
-    ogTitle: "Tswaanda — Product Distribution & Logistics",
+      "Tswaanda moves products from fresh farm produce to everyday shop and wholesale goods, connecting suppliers and brands with the shelves that need them.",
+    ogTitle: "Tswaanda | Product Distribution & Logistics",
     ogDescription: "Everything on the shelf got there somehow. Tswaanda makes that route simpler.",
   });
 
@@ -158,7 +158,7 @@ export default function HomePage() {
 
           <p className="hp-hero__lede" data-reveal="">
             Tswaanda moves products from suppliers and brands to the shelves, wholesalers,
-            kitchens and venues that need them — one partner for the whole route.
+            kitchens and venues that need them, one partner for the whole route.
           </p>
 
           <div className="hp-hero__actions" data-reveal="">
@@ -207,11 +207,11 @@ export default function HomePage() {
             <div className="hp-range__copy" data-reveal="">
               <p className="hp-range__lede">
                 From fresh farm produce to the everyday products on shop and wholesale
-                shelves — Tswaanda moves more than you might think.
+                shelves, Tswaanda moves more than you might think.
               </p>
               <p className="hp-range__body">
                 We connect suppliers and brands with the shops, wholesalers, kitchens and
-                venues that need them — and take care of the route in between.
+                venues that need them, and take care of the route in between.
               </p>
               <Link className="hp-text-link" to="/products">
                 See what we distribute
@@ -226,7 +226,7 @@ export default function HomePage() {
                 <Link
                   className="hp-range__row"
                   to={item.to}
-                  aria-label={`${item.name} — ${item.note}`}
+                  aria-label={`${item.name}: ${item.note}`}
                   data-reveal=""
                 >
                   <span className="hp-range__num" aria-hidden="true">
@@ -269,9 +269,9 @@ export default function HomePage() {
               </h2>
             </div>
             <p className="hp-services__intro" data-reveal="">
-              Tswaanda takes care of the movement between source and shelf — whether it’s
-              fresh farm produce or the everyday products in shops and wholesalers — so
-              orders arrive, shelves stay stocked, and reordering gets easier.
+              Tswaanda takes care of the movement between source and shelf. Whether it’s
+              fresh farm produce or the everyday products in shops and wholesalers, orders
+              arrive, shelves stay stocked, and reordering gets easier.
             </p>
           </div>
 
@@ -345,7 +345,7 @@ export default function HomePage() {
 
             <p className="hp-contact__copy" data-reveal="">
               Supplying or sourcing products for shops, wholesalers and venues, or looking
-              for a distribution partner for your brand? Tell us what needs to move — and
+              for a distribution partner for your brand? Tell us what needs to move and
               where it needs to get to.
             </p>
           </div>

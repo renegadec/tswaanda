@@ -39,7 +39,7 @@ export default function Header() {
   return (
     <header className={`hp-header${scrolled ? " is-scrolled" : ""}`} id="top">
       <div className="hp-container hp-header__inner">
-        <Link className="hp-brand" to="/#top" aria-label="Tswaanda — home">
+        <Link className="hp-brand" to="/#top" aria-label="Tswaanda home">
           <img src={logo} width="1000" height="186" alt="" />
         </Link>
 

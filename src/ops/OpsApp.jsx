@@ -137,7 +137,7 @@ function OpsShell() {
       </a>
 
       <aside className="ops-sidebar">
-        <Link to="/ops" className="ops-brand" aria-label="Tswaanda Naturday operations — overview">
+        <Link to="/ops" className="ops-brand" aria-label="Tswaanda Naturday operations overview">
           <img className="ops-brand__logo" src={logoLight} alt="" width="1000" height="186" />
           <span className="ops-brand__product">Naturday operations</span>
         </Link>

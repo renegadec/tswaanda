@@ -8,7 +8,7 @@ export default function Footer() {
     <footer className="hp-footer">
       <div className="hp-container">
         <div className="hp-footer__top">
-          <Link className="hp-brand hp-brand--footer" to="/#top" aria-label="Tswaanda — home">
+          <Link className="hp-brand hp-brand--footer" to="/#top" aria-label="Tswaanda home">
             <img src={logoLight} width="1000" height="186" alt="" />
           </Link>
           <p className="hp-footer__tagline">
