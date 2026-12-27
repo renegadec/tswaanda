@@ -38,10 +38,10 @@ export default function ProductsPage() {
   usePageMeta({
     title: "Products we distribute | Tswaanda",
     description:
-      "Explore the fresh farm produce and Naturday juice distributed by Tswaanda in Harare, Zimbabwe.",
+      "Explore the fresh farm produce and fast moving consumer goods distributed by Tswaanda in Harare, Zimbabwe.",
     ogTitle: "Products we distribute | Tswaanda",
     ogDescription:
-      "Fresh farm produce and Naturday juice, moved by Tswaanda from source to shelf.",
+      "Fresh farm produce and fast moving consumer goods, moved by Tswaanda from source to shelf with logistics and merchandising support.",
   });
 
   return (
@@ -62,8 +62,9 @@ export default function ProductsPage() {
 
           <div className="page-intro__aside">
             <p className="page-intro__lede" data-reveal="">
-              From fresh farm produce to Zimbabwe-made brands, we connect quality products
-              with the shelves, kitchens, and venues that need them.
+              From fresh farm produce to fast moving consumer goods, we connect quality
+              products with the shelves, kitchens, and venues that need them. Our
+              merchandisers help those products stay visible once they are there.
             </p>
             <nav className="page-index" aria-label="On this page" data-reveal="">
               <Link to="/products#produce">
@@ -190,6 +191,12 @@ export default function ProductsPage() {
               </div>
             ))}
           </dl>
+
+          <p className="produce__note" data-reveal="">
+            Need product visibility? Our merchandisers help your products sell in
+            wholesalers and supermarkets.{" "}
+            <Link to="/#services">Explore our services</Link>.
+          </p>
         </div>
       </section>
     </main>

@@ -9,14 +9,14 @@ A design exploration of the public landing page, made in [Zoba](https://zoba.dev
 
 The previous concept made Tswaanda look like a fresh-produce delivery company. This route is deliberately **product-agnostic**: Tswaanda moves whatever belongs on a shop, wholesale or venue shelf, and handles the hard middle part.
 
-The hero says what every supply-chain person already knows — **“Everything on the shelf got there somehow.”** — then the headline promise: **“Let’s make that route simpler.”** The hero illustration is a paper **product-route ticket**: Supplier → Tswaanda → Shop / wholesaler / venue → **HANDLED.** No stock photo, no farmer or cart; the object itself is the logistics system.
+The hero says what every supply-chain person already knows — **“Everything on the shelf got there somehow.”** — then the headline promise: **“Let’s make that route simpler.”** Its lede brings together fast moving consumer goods, logistics, merchandising and product visibility. The hero illustration is a paper **product-route ticket**: Supplier → Tswaanda → Shop / wholesaler / venue → **HANDLED.** No stock photo, no farmer or cart; the object itself is the logistics system.
 
 The route idea keeps working down the page:
 
 - **What moves** shows the growing range: fresh produce and Fast Moving Consumer Goods. The copy states that fresh produce is part of the mix, not the whole story.
-- **What we do** covers distribution, logistics, trade support and product merchandising. The merchandising service introduces Tswaanda’s merchandisers, who help products sell in wholesalers and supermarkets, with “From source to shelf.” now rather than “farm gate”.
-- **Easier by design** is the business case: *“Less chasing. More selling.”* One partner for the whole route means fewer handoffs, while keeping Gain and Metropeach as partners.
-- **Let’s get it moving** keeps both contact routes, and the contact copy now addresses shop and wholesale suppliers as well as produce suppliers.
+- **What we do** covers distribution, logistics, trade support and product merchandising. The merchandising service introduces Tswaanda’s merchandisers, who improve product visibility and help products sell in wholesalers and supermarkets, with “From source to shelf.” now rather than “farm gate”.
+- **Easier by design** is the business case: *“Less chasing. More selling.”* One partner for the whole route means fewer handoffs, from logistics to merchandising, while keeping Gain and Metropeach as partners.
+- **Let’s get it moving** keeps both contact routes, and the contact copy now addresses shop and wholesale suppliers, branding support and merchandising enquiries.
 
 A stop strip and the four numbered section stops make the page a single continuous route:
 **Supplier → Tswaanda → Shelf → Kitchen → Venue.**

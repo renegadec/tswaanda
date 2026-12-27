@@ -3323,6 +3323,10 @@ section[id] {
   gap: clamp(2rem, 4.4vw, 4rem);
 }
 
+.hp-contact .hp-kicker {
+  color: #f0d183;
+}
+
 .hp-contact__title-group {
   width: min(100%, 41.25rem);
 }
@@ -3421,7 +3425,7 @@ section[id] {
 }
 
 .hp-contact__email-line > span {
-  color: var(--hp-mint);
+  color: var(--hp-mint-light);
   font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -4005,4 +4009,22 @@ section[id] {
   .hp-ticket {
     transform: none;
   }
+}
+
+/* Products page merchandising callout, shown on the dark Naturday panel. */
+.naturday .produce__note {
+  max-width: 46rem;
+  margin-top: 1.5rem;
+  color: var(--white);
+  font-size: 0.94rem;
+  line-height: 1.7;
+}
+
+.naturday .produce__note a {
+  color: var(--white);
+  text-decoration-color: rgba(255, 255, 255, 0.55);
+}
+
+.naturday .produce__note a:hover {
+  text-decoration-color: var(--white);
 }

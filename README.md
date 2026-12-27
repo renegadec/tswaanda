@@ -1,6 +1,6 @@
 # Tswaanda — React website
 
-A two-page React website for Tswaanda, a **fresh farm produce, product distribution, logistics and merchandising** business — plus a private, local operations tracker for Naturday at `/ops`.
+A two-page React website for Tswaanda, a **product distribution, logistics and merchandising** business for fresh farm produce and fast moving consumer goods — plus a private, local operations tracker for Naturday at `/ops`.
 
 Built with **React 19**, **Vite 8** and **React Router 7**. There is no CSS framework. The public site is static. The internal operations tracker can sync through **Supabase** for use across devices, or run in a local Node-server / browser fallback mode on a single computer. The styling is the original hand-written `styles.css` plus `src/ops/ops.css` for the tracker.
 
@@ -141,7 +141,7 @@ The tests cover week/date helpers, net sales and returns, target and commission 
 
 ![Tswaanda homepage — Everything on the shelf got there somehow](./docs/screenshots/homepage-desktop.png)
 
-- **“Everything on the shelf got there somehow.”** A product-agnostic hero with a route-ticket illustration showing Supplier → Tswaanda → shop, wholesaler or venue.
+- **“Everything on the shelf got there somehow.”** A product-agnostic hero with a route-ticket illustration showing Supplier → Tswaanda → shop, wholesaler or venue. The lede names fast moving consumer goods, logistics, merchandising and product visibility.
 - **What moves**: the growing range in two categories: fresh produce and Fast Moving Consumer Goods.
 - **What we do**: product distribution, logistics, trade support, and product merchandising. The merchandisers help products sell in wholesalers and supermarkets.
 - **Easier by design**: *Less chasing. More selling.* — plus the Gain and Metropeach partner names.
@@ -155,6 +155,7 @@ The tests cover week/date helpers, net sales and returns, target and commission 
 - “Products we distribute” introduction with in-page links to the two product sections.
 - Fresh farm produce category cards.
 - Naturday feature: Zimbabwe-made juice, 420ml bottle, 12 per case, and a trade-pricing enquiry link.
+- Product visibility callout links to the merchandising service on the homepage.
 - Naturday appears only on this page.
 
 There is intentionally no signup form or backend; all conversion goes through email.

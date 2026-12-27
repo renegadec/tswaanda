@@ -22,7 +22,7 @@ const services = [
     number: "01",
     title: "Product distribution",
     tag: "From source to shelf.",
-    copy: "We move fresh farm produce and quality products from growers and suppliers to the venues, stores, and stockists that need them.",
+    copy: "We move fresh farm produce and fast moving consumer goods from growers, brands and suppliers to the venues, stores, and stockists that need them.",
   },
   {
     number: "02",
@@ -40,7 +40,7 @@ const services = [
     number: "04",
     title: "Product merchandising",
     tag: "People behind your product.",
-    copy: "We provide merchandisers who help your products sell in wholesalers and supermarkets. They keep shelves stocked and your range visible where buyers choose.",
+    copy: "We provide merchandisers who help your products sell in wholesalers and supermarkets. They keep shelves stocked and improve product visibility where buyers choose.",
   },
 ];
 
@@ -129,7 +129,7 @@ export default function HomePage() {
   usePageMeta({
     title: "Tswaanda | Product Distribution, Logistics & Merchandising",
     description:
-      "Tswaanda moves products from fresh farm produce to everyday shop and wholesale goods, connecting suppliers and brands with the shelves that need them. We also provide merchandisers who help products sell in wholesalers and supermarkets.",
+      "Tswaanda moves fast moving consumer goods from suppliers and brands to shelves, wholesalers, kitchens and venues. Our logistics and merchandising services improve product visibility from source to shelf.",
     ogTitle: "Tswaanda | Product Distribution, Logistics & Merchandising",
     ogDescription: "Everything on the shelf got there somehow. Tswaanda makes that route simpler.",
   });
@@ -154,8 +154,10 @@ export default function HomePage() {
           </div>
 
           <p className="hp-hero__lede" data-reveal="">
-            Tswaanda moves products from suppliers and brands to the shelves, wholesalers,
-            kitchens and venues that need them, one partner for the whole route.
+            Tswaanda moves fast moving consumer goods from suppliers and brands to the
+            shelves, wholesalers, kitchens and venues that need them. One partner for
+            logistics and merchandising, built to improve product visibility and simplify
+            the route.
           </p>
 
           <div className="hp-hero__actions" data-reveal="">
@@ -203,8 +205,8 @@ export default function HomePage() {
 
             <div className="hp-range__copy" data-reveal="">
               <p className="hp-range__lede">
-                From fresh farm produce to the everyday products on shop and wholesale
-                shelves, Tswaanda moves more than you might think.
+                From fresh farm produce to fast moving consumer goods, Tswaanda moves more
+                than you might think.
               </p>
               <p className="hp-range__body">
                 We connect suppliers and brands with the shops, wholesalers, kitchens and
@@ -267,10 +269,10 @@ export default function HomePage() {
             </div>
             <p className="hp-services__intro" data-reveal="">
               Tswaanda takes care of the movement between source and shelf. Whether it’s
-              fresh farm produce or the everyday products in shops and wholesalers, orders
-              arrive, shelves stay stocked, and reordering gets easier.
-              We also offer merchandisers who help your products sell in wholesalers and
-              supermarkets.
+              fresh farm produce or fast moving consumer goods for shops and wholesalers,
+              orders arrive, shelves stay stocked, and reordering gets easier. Our
+              merchandisers improve product visibility and help your products sell in
+              wholesalers and supermarkets.
             </p>
           </div>
 
@@ -306,9 +308,9 @@ export default function HomePage() {
             <div className="hp-ease__aside" data-reveal="">
               <p>
                 One partner for the whole route means fewer handoffs to chase and more
-                time for what you do best. We work with established retail and wholesale
-                partners to get quality products and fresh farm produce onto more
-                shelves.
+                time for what you do best. From logistics to merchandising, we work with
+                established retail and wholesale partners to get products onto more
+                shelves and keep them visible.
               </p>
               <Link className="hp-text-link" to="/#contact">
                 Become a partner
@@ -343,9 +345,10 @@ export default function HomePage() {
             </div>
 
             <p className="hp-contact__copy" data-reveal="">
-              Supplying or sourcing products for shops, wholesalers and venues, or looking
-              for a distribution partner for your brand? Tell us what needs to move and
-              where it needs to get to.
+              Supplying or sourcing products for shops, wholesalers and venues? Looking for
+              a distribution partner for your brand, or merchandising that improves product
+              visibility in stores? Tell us what needs to move and where it needs to get
+              to.
             </p>
           </div>
 
