@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { activeList, formatDate, todayISO } from "../analytics.js";
-import { QuantityGrid, quantitiesToItems } from "../forms.jsx";
+import { QuantityGrid, outletForMerchandiser, quantitiesToItems } from "../forms.jsx";
 import { formatWhole, newId } from "../format.js";
 import { useOps } from "../store.jsx";
 import {
@@ -119,8 +119,8 @@ function SaleQuickForm() {
               onChange={(event) => {
                 const next = event.target.value;
                 setMerchId(next);
-                const chosen = merch.find((item) => item.id === next);
-                if (chosen?.baseOutletId) setOutletId(chosen.baseOutletId);
+                const baseOutlet = outletForMerchandiser(state, next, outlets);
+                if (baseOutlet) setOutletId(baseOutlet);
               }}
               required
             >
@@ -399,8 +399,8 @@ function DayWorkedQuickForm() {
               onChange={(event) => {
                 const next = event.target.value;
                 setMerchId(next);
-                const chosen = merch.find((item) => item.id === next);
-                if (chosen?.baseOutletId) setOutletId(chosen.baseOutletId);
+                const baseOutlet = outletForMerchandiser(state, next, outlets);
+                if (baseOutlet) setOutletId(baseOutlet);
               }}
               required
             >

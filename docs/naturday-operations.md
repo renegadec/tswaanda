@@ -74,6 +74,8 @@ The tracker starts with the setup from the Naturday chat — **Debra**, the **Ga
 
 Open **Quick entry → Sale**. Pick the date, merchandiser and outlet; use the −/+ buttons or type the cases for each flavour; save.
 
+Selecting a merchandiser automatically selects her **base outlet** (her branch) in the Outlet field. You can still change the outlet for that particular sale if she worked elsewhere.
+
 A sale record is stored as: date, merchandiser, outlet, one or more flavour lines (flavour, cases) and optional notes. Entering one date/outlet report with three flavours creates one record with three lines.
 
 ### A delivery

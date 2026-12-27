@@ -142,13 +142,26 @@ function useFormOutlets(state, currentId = "") {
   return (state.outlets || []).filter((o) => o.active !== false || o.id === currentId);
 }
 
+/** The outlet to preselect when a merchandiser is chosen (their base outlet). */
+export function outletForMerchandiser(state, merchId, outletOptions = null) {
+  const merch = (state.merchandisers || []).find((item) => item.id === merchId);
+  if (!merch?.baseOutletId) return "";
+  const options = outletOptions || activeList(state.outlets);
+  return options.some((outlet) => outlet.id === merch.baseOutletId) ? merch.baseOutletId : "";
+}
+
 function defaultsForSale(state, sale, defaultDate) {
   const merchants = activeList(state.merchandisers);
   const outlets = activeList(state.outlets);
+  const defaultMerchId = sale?.merchId || merchants[0]?.id || "";
   return {
     date: sale?.date || defaultDate || todayISO(),
-    merchId: sale?.merchId || merchants[0]?.id || "",
-    outletId: sale?.outletId || merchants[0]?.baseOutletId || outlets[0]?.id || "",
+    merchId: defaultMerchId,
+    outletId:
+      sale?.outletId ||
+      outletForMerchandiser(state, defaultMerchId, outlets) ||
+      outlets[0]?.id ||
+      "",
     quantities: sale ? itemsToQuantities(sale.items) : {},
     notes: sale?.notes || "",
   };
@@ -251,7 +264,12 @@ export function SaleFormModal({ open, onClose, sale = null, defaultDate, onSaved
               id="ops-sale-modal-merch"
               className="ops-input"
               value={merchId}
-              onChange={(event) => setMerchId(event.target.value)}
+              onChange={(event) => {
+                const next = event.target.value;
+                setMerchId(next);
+                const baseOutlet = outletForMerchandiser(state, next, outlets);
+                if (baseOutlet) setOutletId(baseOutlet);
+              }}
               required
             >
               <SelectOptions items={merchants} />
@@ -462,9 +480,16 @@ export function ReturnFormModal({ open, onClose, entry = null, defaultDate, onSa
 
   useEffect(() => {
     if (!open) return;
+    const defaultOutlets = activeList(state.outlets);
+    const defaultMerch = entry?.merchId || activeList(state.merchandisers)[0]?.id || "";
     setDate(entry?.date || defaultDate || todayISO());
-    setMerchId(entry?.merchId || activeList(state.merchandisers)[0]?.id || "");
-    setOutletId(entry?.outletId || activeList(state.outlets)[0]?.id || "");
+    setMerchId(defaultMerch);
+    setOutletId(
+      entry?.outletId ||
+        outletForMerchandiser(state, defaultMerch, defaultOutlets) ||
+        defaultOutlets[0]?.id ||
+        ""
+    );
     setFlavourId(entry?.flavourId || activeList(state.flavours)[0]?.id || "");
     setCases(entry ? String(entry.cases ?? "") : "");
     setReason(entry?.reason || RETURN_REASONS[0]);
@@ -572,7 +597,12 @@ export function ReturnFormModal({ open, onClose, entry = null, defaultDate, onSa
               id="ops-return-merch"
               className="ops-input"
               value={merchId}
-              onChange={(event) => setMerchId(event.target.value)}
+              onChange={(event) => {
+                const next = event.target.value;
+                setMerchId(next);
+                const baseOutlet = outletForMerchandiser(state, next, outlets);
+                if (baseOutlet) setOutletId(baseOutlet);
+              }}
             >
               <SelectOptions items={merchants} placeholder="Not attributed" />
             </select>
