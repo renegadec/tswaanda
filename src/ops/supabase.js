@@ -1,10 +1,12 @@
 import { createClient } from "@supabase/supabase-js";
 import { createDefaultState, normaliseState } from "./defaultState.js";
 
-const url = String(import.meta.env.VITE_SUPABASE_URL || "")
+const url = String(__OPS_SUPABASE_URL__ || import.meta.env.VITE_SUPABASE_URL || "")
   .trim()
   .replace(/\/+$/, "");
-const anonKey = String(import.meta.env.VITE_SUPABASE_ANON_KEY || "").trim();
+const anonKey = String(
+  __OPS_SUPABASE_ANON_KEY__ || import.meta.env.VITE_SUPABASE_ANON_KEY || ""
+).trim();
 
 /**
  * When these two values are present at build time the tracker stores its one

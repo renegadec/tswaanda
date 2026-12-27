@@ -44,6 +44,8 @@ If the repository is already connected to your Vercel project, add the variables
 
    Add them to **Production** (and to Preview if you use preview deployments). Vite bakes these values in at build time, so they must exist before the build runs.
 
+   The build also accepts the names a Supabase/Vercel integration often creates instead: `NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_ANON_KEY`, or `SUPABASE_URL` / `SUPABASE_ANON_KEY` (and the `*_PUBLISHABLE_KEY` variants). The two `VITE_` names are preferred and are the ones this guide uses.
+
 2. Check the build settings:
    - Framework: **Vite**
    - Build command: `npm run build`
@@ -100,7 +102,7 @@ The whole state is replaced with your backup. Do this before entering new record
 
 | Symptom | Check |
 |---|---|
-| Still sees the old local tracker, no sign-in screen | The two `VITE_SUPABASE_*` variables are missing from the Vercel build. Add them and redeploy; Vite reads them at build time. |
+| Still sees the old local tracker, no sign-in screen | No accepted Supabase variable reached the Vercel build. Use exactly `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` (or the accepted `NEXT_PUBLIC_SUPABASE_*` aliases), add them for Production, then trigger a new deployment. Vite reads them at build time; refreshing an older deployment is not enough. |
 | “The shared tracker table was not found” | Run [`supabase/schema.sql`](../supabase/schema.sql) in the Supabase SQL Editor. |
 | “Supabase is blocking access” | Confirm the RLS policies ran, and that you are signed in. Do not use the service role key in the browser. |
 | “That email and password were not recognised” | Create the user in Authentication → Users with a password (and confirm the email if confirmation is turned on). |

@@ -59,6 +59,8 @@ VITE_SUPABASE_ANON_KEY=YOUR-ANON-OR-PUBLISHABLE-KEY
 
 Then run [`supabase/schema.sql`](supabase/schema.sql) in the Supabase SQL editor, turn off public sign-ups, and create the team's email/password users in Supabase → Authentication → Users. When both environment values are present the app automatically uses Supabase, shows a sign-in screen, and syncs all devices to the one `ops_state` row. The included Vercel function at `/api/ops/export` generates the Excel workbook in cloud mode too.
 
+The build also accepts the names a Supabase/Vercel integration often creates (`NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_ANON_KEY`, or `SUPABASE_URL` / `SUPABASE_ANON_KEY`); the two `VITE_` names above are preferred.
+
 This needs no database server and no Vercel serverless state API — only Supabase Auth/Postgres and a Vercel deploy. Never put the Supabase `service_role` / secret key in a `VITE_` variable; the publishable/anon key is the one meant for the browser. `vercel.json` includes the SPA rewrites for `/ops` and `/products`.
 
 The complete step-by-step is in [`docs/supabase-vercel-setup.md`](docs/supabase-vercel-setup.md).
