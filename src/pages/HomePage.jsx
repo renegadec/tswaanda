@@ -15,11 +15,6 @@ const rangeItems = [
     note: "Naturday juice and more",
     to: "/products#naturday",
   },
-  {
-    name: "Product Merchandising",
-    note: "Everyday goods for shops & venues",
-    to: "/products",
-  },
 ];
 
 const services = [
@@ -40,6 +35,12 @@ const services = [
     title: "Trade support",
     tag: "More than a drop-off.",
     copy: "Straight answers, responsive communication, and support that doesn’t stop when the delivery is signed for.",
+  },
+  {
+    number: "04",
+    title: "Product merchandising",
+    tag: "People behind your product.",
+    copy: "We provide merchandisers who help your products sell in wholesalers and supermarkets. They keep shelves stocked and your range visible where buyers choose.",
   },
 ];
 
@@ -126,10 +127,10 @@ function RouteTicket() {
 
 export default function HomePage() {
   usePageMeta({
-    title: "Tswaanda | Product Distribution & Logistics",
+    title: "Tswaanda | Product Distribution, Logistics & Merchandising",
     description:
-      "Tswaanda moves products from fresh farm produce to everyday shop and wholesale goods, connecting suppliers and brands with the shelves that need them.",
-    ogTitle: "Tswaanda | Product Distribution & Logistics",
+      "Tswaanda moves products from fresh farm produce to everyday shop and wholesale goods, connecting suppliers and brands with the shelves that need them. We also provide merchandisers who help products sell in wholesalers and supermarkets.",
+    ogTitle: "Tswaanda | Product Distribution, Logistics & Merchandising",
     ogDescription: "Everything on the shelf got there somehow. Tswaanda makes that route simpler.",
   });
 
@@ -272,6 +273,8 @@ export default function HomePage() {
               Tswaanda takes care of the movement between source and shelf. Whether it’s
               fresh farm produce or the everyday products in shops and wholesalers, orders
               arrive, shelves stay stocked, and reordering gets easier.
+              We also offer merchandisers who help your products sell in wholesalers and
+              supermarkets.
             </p>
           </div>
 

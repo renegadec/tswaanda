@@ -13,7 +13,8 @@ export default function Footer() {
           </Link>
           <p className="hp-footer__tagline">
             Product distribution <span aria-hidden="true">·</span> Logistics{" "}
-            <span aria-hidden="true">·</span> Trade support
+            <span aria-hidden="true">·</span> Trade support{" "}
+            <span aria-hidden="true">·</span> Merchandising
           </p>
         </div>
 

@@ -3187,7 +3187,7 @@ section[id] {
 
 .hp-service {
   display: grid;
-  grid-template-columns: 2.875rem 27.5rem minmax(0, 35rem);
+  grid-template-columns: 2.875rem 29rem minmax(0, 35rem);
   align-items: center;
   column-gap: 1.75rem;
   padding: 1.75rem 0;
@@ -3522,7 +3522,7 @@ section[id] {
 
 /* Responsive -------------------------------------------------------------- */
 
-@media (max-width: 1120px) {
+@media (max-width: 1260px) {
   .hp-service {
     grid-template-columns: 2.875rem minmax(0, 1fr);
     align-items: start;
@@ -3880,7 +3880,7 @@ section[id] {
   }
 
   .hp-service h3 {
-    font-size: 1.875rem;
+    font-size: 1.8125rem;
   }
 
   .hp-service__tag {

@@ -1,6 +1,6 @@
 # Tswaanda — React website
 
-A two-page React website for Tswaanda, a **fresh farm produce, product distribution and logistics** business — plus a private, local operations tracker for Naturday at `/ops`.
+A two-page React website for Tswaanda, a **fresh farm produce, product distribution, logistics and merchandising** business — plus a private, local operations tracker for Naturday at `/ops`.
 
 Built with **React 19**, **Vite 8** and **React Router 7**. There is no CSS framework. The public site is static. The internal operations tracker can sync through **Supabase** for use across devices, or run in a local Node-server / browser fallback mode on a single computer. The styling is the original hand-written `styles.css` plus `src/ops/ops.css` for the tracker.
 
@@ -142,8 +142,8 @@ The tests cover week/date helpers, net sales and returns, target and commission 
 ![Tswaanda homepage — Everything on the shelf got there somehow](./docs/screenshots/homepage-desktop.png)
 
 - **“Everything on the shelf got there somehow.”** A product-agnostic hero with a route-ticket illustration showing Supplier → Tswaanda → shop, wholesaler or venue.
-- **What moves**: the growing range in three working categories — fresh produce, drinks & food, and wholesale essentials.
-- **What we do**: product distribution, logistics, and trade support.
+- **What moves**: the growing range in two categories: fresh produce and Fast Moving Consumer Goods.
+- **What we do**: product distribution, logistics, trade support, and product merchandising. The merchandisers help products sell in wholesalers and supermarkets.
 - **Easier by design**: *Less chasing. More selling.* — plus the Gain and Metropeach partner names.
 - **Contact routes** with prefilled emails:
   - Fresh produce → `mailto:cn@tswaanda.com?subject=Fresh%20produce%20enquiry`
@@ -175,7 +175,7 @@ There is intentionally no signup form or backend; all conversion goes through em
 ## Things to review before sharing widely
 
 - **Partner names:** Gain and Metropeach are shown as simple typographic cards. Confirm both names and swap in official logos when available.
-- **Range categories:** Fresh produce, Fast Moving Consumer Goods, and Product Merchandising are the labels currently shown on the homepage and in the Zoba source.
+- **Range categories:** Fresh produce and Fast Moving Consumer Goods are the labels currently shown on the homepage and in the Zoba source. Product merchandising is now the fourth service.
 - **Fresh-produce copy:** check that the claims about connecting growers and moving fresh produce match current operations.
 - **Naturday pricing and payment terms are not shown.** The page says “Request trade pricing” instead of publishing a price. Add them when confirmed.
 - **Naturday artwork is illustrative.** The label card is a custom SVG, not official Naturday packaging. Replace it with official product artwork when available.

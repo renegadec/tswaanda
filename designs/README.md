@@ -13,8 +13,8 @@ The hero says what every supply-chain person already knows — **“Everything o
 
 The route idea keeps working down the page:
 
-- **What moves** shows the growing, multi-category range: fresh produce, drinks & food, wholesale essentials. The copy states that fresh produce is part of the mix, not the whole story.
-- **What we do** covers distribution, logistics and trade support — with “From source to shelf.” now rather than “farm gate”.
+- **What moves** shows the growing range: fresh produce and Fast Moving Consumer Goods. The copy states that fresh produce is part of the mix, not the whole story.
+- **What we do** covers distribution, logistics, trade support and product merchandising. The merchandising service introduces Tswaanda’s merchandisers, who help products sell in wholesalers and supermarkets, with “From source to shelf.” now rather than “farm gate”.
 - **Easier by design** is the business case: *“Less chasing. More selling.”* One partner for the whole route means fewer handoffs, while keeping Gain and Metropeach as partners.
 - **Let’s get it moving** keeps both contact routes, and the contact copy now addresses shop and wholesale suppliers as well as produce suppliers.
 
@@ -26,7 +26,7 @@ A stop strip and the four numbered section stops make the page a single continuo
 - **Palette:** Tswaanda green `#178843`, darker text green, brand brown `#B26D30`, warm paper `#F4EFE1`, forest green `#123B29`, gold `#EBC15A`.
 - **Type:** Overpass for road-sign display, Figtree for reading, Overpass Mono for ticket / transfer details.
 - **Content basis:** Copy is adapted from the existing Tswaanda homepage and product page. Naturday is described as juice, which matches the current Products page. No customer names, statistics or testimonials have been invented.
-- **Category labels:** Fresh produce, Fast Moving Consumer Goods and Product Merchandising, following the latest Zoba edits. Keep the Zoba file and the React array in sync when the range changes.
+- **Range labels:** Fresh produce and Fast Moving Consumer Goods. Product merchandising is a service rather than a product range. Keep the Zoba file and the React arrays in sync when either changes.
 
 ## Working on it
 
